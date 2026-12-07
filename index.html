@@ -708,7 +708,6 @@
             margin-top: 2px;
         }
 
-        /* カードクイックメニューボタン */
         .card-more-btn {
             width: 26px;
             height: 26px;
@@ -929,6 +928,40 @@
             min-width: 0;
         }
 
+        .legal-links-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .legal-link-btn {
+            width: 100%;
+            border: 1px solid var(--border);
+            background: var(--surface-soft);
+            color: var(--text);
+            border-radius: 12px;
+            padding: 12px 14px;
+            font-size: 13px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+            text-align: left;
+        }
+
+        .legal-link-btn:active {
+            background: var(--pill-bg);
+        }
+
+        .app-version-note {
+            text-align: center;
+            font-size: 11px;
+            color: var(--text-muted);
+            margin-top: 8px;
+            padding-bottom: 12px;
+        }
+
         .btn {
             width: 100%;
             border: none;
@@ -1099,41 +1132,124 @@
             color: var(--accent);
         }
 
-        /* 金額クイック加算 & リアルタイム月換算プレビュー */
-        .amount-helpers {
+        /* 金額入力行（電卓ボタン付き） */
+        .amount-input-group {
             display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-            margin-top: 6px;
-            flex-wrap: wrap;
+            gap: 6px;
+            align-items: stretch;
         }
 
-        .quick-add-row {
-            display: flex;
-            gap: 5px;
+        .amount-input-group .input {
+            flex: 1;
+            min-width: 0;
         }
 
-        .quick-add-btn {
+        .calc-trigger-btn {
             border: 1px solid var(--border);
-            background: var(--surface-soft);
-            color: var(--text-sub);
-            font-size: 11px;
-            font-weight: 700;
-            padding: 4px 8px;
-            border-radius: 8px;
-            cursor: pointer;
-        }
-
-        .quick-add-btn:active {
             background: var(--accent-soft);
             color: var(--accent);
+            border-radius: 12px;
+            padding: 0 11px;
+            font-size: 15px;
+            font-weight: 800;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: transform 0.1s;
+        }
+
+        .calc-trigger-btn:active {
+            transform: scale(0.94);
         }
 
         .amount-preview {
             font-size: 11px;
             font-weight: 700;
             color: var(--accent);
+            margin-top: 4px;
+            min-height: 15px;
+        }
+
+        /* 内蔵電卓ドロワー */
+        .calc-drawer {
+            margin-top: 8px;
+            background: var(--surface-soft);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 10px;
+            animation: fadeIn 0.15s ease-out;
+        }
+
+        .calc-screen {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 8px 12px;
+            margin-bottom: 8px;
+            text-align: right;
+        }
+
+        .calc-expr {
+            font-size: 11px;
+            color: var(--text-muted);
+            min-height: 15px;
+            word-break: break-all;
+        }
+
+        .calc-val {
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--text);
+            margin-top: 2px;
+        }
+
+        .calc-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 6px;
+        }
+
+        .calc-key {
+            border: 1px solid var(--border);
+            background: var(--surface);
+            color: var(--text);
+            border-radius: 10px;
+            padding: 10px 0;
+            font-size: 15px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: background 0.1s, transform 0.08s;
+        }
+
+        .calc-key:active {
+            transform: scale(0.95);
+            background: var(--pill-bg);
+        }
+
+        .calc-key.op {
+            background: var(--accent-soft);
+            color: var(--accent);
+            border-color: transparent;
+        }
+
+        .calc-key.fn {
+            background: var(--pill-bg);
+            color: var(--text-sub);
+            font-size: 13px;
+        }
+
+        .calc-key.apply {
+            background: var(--brand);
+            color: #ffffff;
+            border-color: transparent;
+            font-size: 13px;
+        }
+
+        html[data-theme="dark"] .calc-key.apply {
+            background: var(--accent);
+            color: #090e1a;
         }
 
         .form-grid {
@@ -1217,6 +1333,41 @@
             color: var(--danger);
             background: var(--danger-bg);
             border-color: transparent;
+        }
+
+        /* 利用規約・プライバシーポリシー閲覧シート */
+        .legal-body {
+            font-size: 13px;
+            line-height: 1.7;
+            color: var(--text);
+        }
+
+        .legal-updated {
+            font-size: 11px;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+        }
+
+        .legal-body h3 {
+            font-size: 14px;
+            font-weight: 800;
+            margin: 16px 0 6px;
+            color: var(--text);
+        }
+
+        .legal-body p {
+            margin: 0 0 8px;
+            color: var(--text-sub);
+        }
+
+        .legal-body ul {
+            margin: 0 0 10px;
+            padding-left: 18px;
+            color: var(--text-sub);
+        }
+
+        .legal-body li {
+            margin-bottom: 4px;
         }
     </style>
 </head>
@@ -1382,12 +1533,30 @@
                     </div>
                 </div>
 
+                <!-- 規約・アプリ情報（全国公開向け法務ドキュメント） -->
+                <div class="panel">
+                    <h3>規約・プライバシー情報</h3>
+                    <p>SubscNoteのご利用条件および個人情報の取り扱いについてご確認いただけます。</p>
+                    <div class="legal-links-list">
+                        <button type="button" class="legal-link-btn" onclick="openLegalModal('terms')">
+                            <span>利用規約</span>
+                            <span style="color:var(--text-muted);">›</span>
+                        </button>
+                        <button type="button" class="legal-link-btn" onclick="openLegalModal('privacy')">
+                            <span>プライバシーポリシー</span>
+                            <span style="color:var(--text-muted);">›</span>
+                        </button>
+                    </div>
+                </div>
+
                 <!-- データリセット -->
                 <div class="panel">
                     <h3>データリセット</h3>
                     <p>登録されている契約データをすべて削除して空にします（元に戻せません）。</p>
                     <button type="button" class="btn btn-danger-soft" onclick="clearAllData()">契約データをすべて空にする</button>
                 </div>
+
+                <div class="app-version-note">SubscNote v1.4 • オフライン対応PWA</div>
             </div>
         </main>
 
@@ -1424,7 +1593,11 @@
                 <div class="form-row-2">
                     <div>
                         <label class="field-label" for="field-amount">金額（円）</label>
-                        <input type="number" id="field-amount" class="input num" min="0" inputmode="numeric" placeholder="980" oninput="updateAmountPreview()">
+                        <div class="amount-input-group">
+                            <input type="number" id="field-amount" class="input num" min="0" inputmode="numeric" placeholder="980" onfocus="openCalc()" oninput="syncCalcFromField(); updateAmountPreview();">
+                            <button type="button" class="calc-trigger-btn" onclick="toggleCalc()" title="電卓を開く" aria-label="電卓を開く">🧮</button>
+                        </div>
+                        <div id="amount-preview" class="amount-preview num"></div>
                     </div>
                     <div>
                         <label class="field-label" for="field-cycle">支払いサイクル</label>
@@ -1437,14 +1610,37 @@
                     </div>
                 </div>
 
-                <!-- クイック金額加算 & リアルタイム月換算プレビュー -->
-                <div class="amount-helpers">
-                    <div class="quick-add-row">
-                        <button type="button" class="quick-add-btn num" onclick="addAmount(100)">+100</button>
-                        <button type="button" class="quick-add-btn num" onclick="addAmount(500)">+500</button>
-                        <button type="button" class="quick-add-btn num" onclick="addAmount(1000)">+1000</button>
+                <!-- 内蔵電卓ドロワー（金額欄タップまたは🧮ボタンで展開） -->
+                <div id="calc-drawer" class="calc-drawer hidden">
+                    <div class="calc-screen">
+                        <div id="calc-expr" class="calc-expr num"></div>
+                        <div id="calc-val" class="calc-val num">0</div>
                     </div>
-                    <div id="amount-preview" class="amount-preview num"></div>
+                    <div class="calc-grid">
+                        <button type="button" class="calc-key fn" onclick="calcClear()">C</button>
+                        <button type="button" class="calc-key fn" onclick="calcBackspace()">⌫</button>
+                        <button type="button" class="calc-key op" onclick="calcOp('/')">÷</button>
+                        <button type="button" class="calc-key op" onclick="calcOp('*')">×</button>
+
+                        <button type="button" class="calc-key num" onclick="calcDigit('7')">7</button>
+                        <button type="button" class="calc-key num" onclick="calcDigit('8')">8</button>
+                        <button type="button" class="calc-key num" onclick="calcDigit('9')">9</button>
+                        <button type="button" class="calc-key op" onclick="calcOp('-')">−</button>
+
+                        <button type="button" class="calc-key num" onclick="calcDigit('4')">4</button>
+                        <button type="button" class="calc-key num" onclick="calcDigit('5')">5</button>
+                        <button type="button" class="calc-key num" onclick="calcDigit('6')">6</button>
+                        <button type="button" class="calc-key op" onclick="calcOp('+')">＋</button>
+
+                        <button type="button" class="calc-key num" onclick="calcDigit('1')">1</button>
+                        <button type="button" class="calc-key num" onclick="calcDigit('2')">2</button>
+                        <button type="button" class="calc-key num" onclick="calcDigit('3')">3</button>
+                        <button type="button" class="calc-key op" onclick="calcEquals()">＝</button>
+
+                        <button type="button" class="calc-key num" onclick="calcDigit('0')">0</button>
+                        <button type="button" class="calc-key num" onclick="calcDigit('00')">00</button>
+                        <button type="button" class="calc-key apply" style="grid-column: span 2;" onclick="applyCalcToAmount()">金額に反映</button>
+                    </div>
                 </div>
 
                 <div class="form-row-2">
@@ -1516,7 +1712,7 @@
         </div>
     </div>
 
-    <!-- クイックアクションメニュー（カードの「…」から開く） -->
+    <!-- クイックアクションメニュー -->
     <div id="quick-modal" class="modal-backdrop hidden" onclick="handleQuickBackdropClick(event)">
         <div class="modal-sheet">
             <div class="modal-header">
@@ -1524,6 +1720,20 @@
                 <button type="button" class="close-btn" onclick="closeQuickMenu()">✕</button>
             </div>
             <div class="action-list" id="quick-actions"></div>
+        </div>
+    </div>
+
+    <!-- 利用規約・プライバシーポリシー閲覧モーダル -->
+    <div id="legal-modal" class="modal-backdrop hidden" onclick="handleLegalBackdropClick(event)">
+        <div class="modal-sheet">
+            <div class="modal-header">
+                <h2 id="legal-title">利用規約</h2>
+                <button type="button" class="close-btn" onclick="closeLegalModal()">✕</button>
+            </div>
+            <div id="legal-content" class="legal-body"></div>
+            <div style="margin-top:16px;">
+                <button type="button" class="btn btn-primary" onclick="closeLegalModal()">閉じる</button>
+            </div>
         </div>
     </div>
 
@@ -1584,6 +1794,88 @@
             '保険・税金',
             'その他'
         ];
+
+        const LEGAL_DOCS = {
+            terms: {
+                title: 'SubscNote 利用規約',
+                html: `
+                    <div class="legal-updated">制定日：2026年12月8日</div>
+                    <p>本利用規約（以下「本規約」といいます。）は、SubscNote運営者（以下「当方」といいます。）が提供するアプリケーション「SubscNote」（以下「本アプリ」といいます。）の利用条件を定めるものです。ユーザーの皆さまには、本規約に同意いただいた上で本アプリをご利用いただきます。</p>
+
+                    <h3>第1条（適用）</h3>
+                    <p>本規約は、ユーザーと当方との間の本アプリの利用に関わる一切の関係に適用されるものとします。</p>
+
+                    <h3>第2条（本アプリの内容およびデータの保存）</h3>
+                    <ul>
+                        <li>本アプリは、ユーザーが自身のサブスクリプション契約や固定費を個人で記録・管理するためのツールです。</li>
+                        <li>本アプリに入力された契約情報、金額、メモ、設定等のすべてのデータは、原則としてユーザー自身の端末内（ブラウザのローカルストレージ領域）に保存され、当方のサーバーへ自動送信・保管されることはありません。</li>
+                        <li>端末の故障、紛失、機種変更、ブラウザのデータ消去、またはプライベートブラウズ機能の利用等によりデータが消失した場合であっても、当方はデータの復旧義務および一切の責任を負いません。ユーザー自身の責任において、アプリ内のバックアップ機能（JSON出力）を用いて定期的にデータを保全してください。</li>
+                    </ul>
+
+                    <h3>第3条（禁止事項）</h3>
+                    <p>ユーザーは、本アプリの利用にあたり、以下の行為をしてはなりません。</p>
+                    <ul>
+                        <li>法令または公序良俗に違反する行為</li>
+                        <li>本アプリの運営やネットワーク・システムに過度な負荷をかける行為、または不正アクセス・リバースエンジニアリング等の解析行為</li>
+                        <li>当方または第三者の知的財産権、プライバシー、その他の権利・利益を侵害する行為</li>
+                        <li>本アプリを無断で商用転載・再配布する行為</li>
+                    </ul>
+
+                    <h3>第4条（本アプリの提供の停止・変更）</h3>
+                    <p>当方は、システムの保守点検、天災その他の不可抗力、または運営上の都合により、ユーザーに事前に通知することなく本アプリの全部または一部の提供を変更・中断・終了することができるものとします。</p>
+
+                    <h3>第5条（保証の否認および免責事項）</h3>
+                    <ul>
+                        <li>当方は、本アプリに表示される換算金額、支払日通知、解約予定日表示等の正確性、完全性、最新性、および特定の目的への適合性について、明示的にも黙示的にも一切保証しません。実際の請求金額や契約更新・解約条件については、必ず各サービス提供元の公式情報をご確認ください。</li>
+                        <li>当方は、本アプリの利用または利用不能によりユーザーに生じたあらゆる損害（契約の解約忘れによる課金、データ消失、端末の不具合等を含みますがこれらに限定されません。）について、当方に故意または重過失がある場合を除き、一切の責任を負わないものとします。</li>
+                    </ul>
+
+                    <h3>第6条（知的財産権）</h3>
+                    <p>本アプリに関するプログラム、デザイン、ロゴ、アイコン、文章等の著作権およびその他の知的財産権は、当方または正当な権利を有する第三者に帰属します。</p>
+
+                    <h3>第7条（規約の変更）</h3>
+                    <p>当方は、必要と判断した場合には、本アプリ内での掲示その他適切な方法により周知することで、いつでも本規約を変更することができるものとします。変更後にユーザーが本アプリを利用した場合、変更後の規約に同意したものとみなします。</p>
+
+                    <h3>第8条（準拠法・裁判管轄）</h3>
+                    <p>本規約の解釈にあたっては日本法を準拠法とし、本アプリに関して紛争が生じた場合には、当方の所在地を管轄する日本の裁判所を専属的合意管轄裁判所とします。</p>
+                `
+            },
+            privacy: {
+                title: 'プライバシーポリシー',
+                html: `
+                    <div class="legal-updated">制定日：2026年12月8日</div>
+                    <p>SubscNote運営者（以下「当方」といいます。）は、アプリケーション「SubscNote」（以下「本アプリ」といいます。）におけるユーザーのプライバシーおよび個人情報の保護を極めて重要な責務と認識し、個人情報の保護に関する法律（個人情報保護法）その他の関連法令を遵守のうえ、以下のとおりプライバシーポリシーを定めます。</p>
+
+                    <h3>1. 取得する情報とその保存場所（ローカル完結設計）</h3>
+                    <p>本アプリは、ユーザーのプライバシーを最大限に尊重する設計（プライバシー・バイ・デザイン）を採用しています。</p>
+                    <ul>
+                        <li><strong>アプリ内登録データ：</strong>サービス名、契約金額、支払日、支払い方法、カテゴリ、契約開始日、解約予定日、管理ページURL、メモおよびカスタム設定は、すべてユーザーご自身の端末内（Web Storage / localStorage）にのみ保存されます。当方がこれらの登録内容を外部サーバーへ収集・閲覧・蓄積することはありません。</li>
+                        <li><strong>アクセスログ等：</strong>本アプリの配信基盤（ホスティングサービス）において、サービスの安定稼働およびセキュリティ維持のため、IPアドレス、ブラウザ種別、アクセス日時等の技術的な通信ログが一時的に処理される場合がありますが、当方がこれらを用いて個人を特定することはありません。</li>
+                    </ul>
+
+                    <h3>2. 情報の利用目的</h3>
+                    <p>端末内に保存されたデータは、本アプリ上での固定費計算、一覧表示、並び替え、およびユーザーご自身によるバックアップファイルの書き出し・復元のためにのみ利用されます。</p>
+
+                    <h3>3. 第三者提供および外部送信について</h3>
+                    <ul>
+                        <li>当方は、法令に基づく場合を除き、ユーザーのデータを第三者に提供・販売・共有することはありません。</li>
+                        <li>ユーザーが各契約カード内の「管理ページ」リンクをタップした場合、外部のWebサイトへ遷移します。遷移先の外部サイトにおける個人情報の取り扱いについては、それぞれのサービス提供者のプライバシーポリシーをご確認ください。</li>
+                    </ul>
+
+                    <h3>4. 安全管理措置およびデータの削除</h3>
+                    <ul>
+                        <li>本アプリのデータはユーザーの端末内に保管されるため、端末のパスコードロックやOSのセキュリティアップデート等により適切に保護されます。</li>
+                        <li>ユーザーは、本アプリ内の「設定 ＞ データリセット」機能、またはブラウザのサイトデータ消去機能を実行することで、いつでも端末内の全データを完全に削除することができます。</li>
+                    </ul>
+
+                    <h3>5. プライバシーポリシーの変更</h3>
+                    <p>当方は、法令の改正や本アプリの機能改善に伴い、本プライバシーポリシーの内容を改定することがあります。重要な変更がある場合は、本アプリ内にて分かりやすく告知いたします。</p>
+
+                    <h3>6. お問い合わせ窓口</h3>
+                    <p>本プライバシーポリシーまたは本アプリの取り扱いに関するお問い合わせは、配布ページまたはサポート窓口よりご連絡ください。</p>
+                `
+            }
+        };
 
         const SAMPLE_DATA = [
             {
@@ -1647,6 +1939,12 @@
         let selectedLegendKey = '';
         let themePref = 'auto';
         let lastBackupTs = null;
+
+        /* 電卓状態 */
+        let calcCurrent = '0';
+        let calcPrev = null;
+        let calcOperator = null;
+        let calcResetNext = false;
 
         function getCategoryColor(cat) {
             if (FIXED_CATEGORY_COLORS[cat]) return FIXED_CATEGORY_COLORS[cat];
@@ -2234,7 +2532,10 @@
             const p = PRESET_SERVICES[idx];
             if (!p) return;
             document.getElementById('field-name').value = p.name;
-            if (p.amount !== '') document.getElementById('field-amount').value = p.amount;
+            if (p.amount !== '') {
+                document.getElementById('field-amount').value = p.amount;
+                syncCalcFromField();
+            }
             document.getElementById('field-cycle').value = p.cycle || 'monthly';
             if (customCategories.includes(p.category)) {
                 document.getElementById('field-category').value = p.category;
@@ -2243,11 +2544,133 @@
             handleCycleChange();
         }
 
-        function addAmount(delta) {
-            const input = document.getElementById('field-amount');
-            const current = Number(input.value) || 0;
-            input.value = current + delta;
+        /* 内蔵電卓ロジック */
+        function opSymbol(op) {
+            if (op === '/') return '÷';
+            if (op === '*') return '×';
+            if (op === '-') return '−';
+            if (op === '+') return '＋';
+            return '';
+        }
+
+        function renderCalcDisplay() {
+            const exprEl = document.getElementById('calc-expr');
+            const valEl = document.getElementById('calc-val');
+            if (!exprEl || !valEl) return;
+
+            if (calcPrev !== null && calcOperator) {
+                exprEl.textContent = `${Number(calcPrev).toLocaleString('ja-JP')} ${opSymbol(calcOperator)}`;
+            } else {
+                exprEl.textContent = '';
+            }
+            const numVal = Number(calcCurrent);
+            valEl.textContent = isNaN(numVal) ? '0' : Math.round(numVal).toLocaleString('ja-JP');
+        }
+
+        function syncCalcFromField() {
+            const raw = document.getElementById('field-amount').value;
+            const num = Math.max(0, Math.round(Number(raw) || 0));
+            calcCurrent = String(num);
+            calcPrev = null;
+            calcOperator = null;
+            calcResetNext = false;
+            renderCalcDisplay();
+        }
+
+        function openCalc() {
+            const drawer = document.getElementById('calc-drawer');
+            if (drawer.classList.contains('hidden')) {
+                syncCalcFromField();
+                drawer.classList.remove('hidden');
+            }
+        }
+
+        function toggleCalc() {
+            const drawer = document.getElementById('calc-drawer');
+            if (drawer.classList.contains('hidden')) {
+                openCalc();
+            } else {
+                drawer.classList.add('hidden');
+            }
+        }
+
+        function closeCalc() {
+            document.getElementById('calc-drawer').classList.add('hidden');
+        }
+
+        function calcClear() {
+            calcCurrent = '0';
+            calcPrev = null;
+            calcOperator = null;
+            calcResetNext = false;
+            renderCalcDisplay();
+        }
+
+        function calcBackspace() {
+            if (calcResetNext) {
+                calcCurrent = '0';
+                calcResetNext = false;
+            } else if (calcCurrent.length <= 1) {
+                calcCurrent = '0';
+            } else {
+                calcCurrent = calcCurrent.slice(0, -1);
+            }
+            renderCalcDisplay();
+        }
+
+        function calcDigit(d) {
+            if (calcResetNext) {
+                calcCurrent = d === '00' ? '0' : d;
+                calcResetNext = false;
+            } else if (calcCurrent === '0') {
+                calcCurrent = d === '00' ? '0' : d;
+            } else if (calcCurrent.length < 10) {
+                calcCurrent += d;
+            }
+            renderCalcDisplay();
+        }
+
+        function computeCalc(a, b, op) {
+            if (op === '+') return a + b;
+            if (op === '-') return Math.max(0, a - b);
+            if (op === '*') return a * b;
+            if (op === '/') return b === 0 ? 0 : Math.round(a / b);
+            return b;
+        }
+
+        function calcOp(op) {
+            const currentVal = Number(calcCurrent) || 0;
+            if (calcPrev !== null && calcOperator && !calcResetNext) {
+                const res = computeCalc(calcPrev, currentVal, calcOperator);
+                calcPrev = res;
+                calcCurrent = String(res);
+            } else {
+                calcPrev = currentVal;
+            }
+            calcOperator = op;
+            calcResetNext = true;
+            renderCalcDisplay();
+        }
+
+        function calcEquals() {
+            if (calcPrev === null || !calcOperator) return;
+            const currentVal = Number(calcCurrent) || 0;
+            const res = computeCalc(calcPrev, currentVal, calcOperator);
+            calcCurrent = String(res);
+            calcPrev = null;
+            calcOperator = null;
+            calcResetNext = true;
+            renderCalcDisplay();
+        }
+
+        function applyCalcToAmount() {
+            if (calcPrev !== null && calcOperator) {
+                calcEquals();
+            }
+            const finalVal = Math.max(0, Math.round(Number(calcCurrent) || 0));
+            document.getElementById('field-amount').value = finalVal > 0 ? finalVal : '';
             updateAmountPreview();
+            closeCalc();
         }
 
         function updateAmountPreview() {
@@ -2295,6 +2718,7 @@
             const extraActions = document.getElementById('edit-extra-actions');
             const archiveBtn = document.getElementById('btn-archive');
             const presetSec = document.getElementById('preset-section');
+            closeCalc();
 
             if (id) {
                 const item = contracts.find(c => c.id === id);
@@ -2339,6 +2763,7 @@
         }
 
         function closeModal() {
+            closeCalc();
             document.getElementById('item-modal').classList.add('hidden');
         }
 
@@ -2472,6 +2897,23 @@
             saveContracts();
             closeQuickMenu();
             renderList();
+        }
+
+        /* 利用規約・プライバシーポリシー閲覧モーダル */
+        function openLegalModal(type) {
+            const doc = LEGAL_DOCS[type];
+            if (!doc) return;
+            document.getElementById('legal-title').textContent = doc.title;
+            document.getElementById('legal-content').innerHTML = doc.html;
+            document.getElementById('legal-modal').classList.remove('hidden');
+        }
+
+        function closeLegalModal() {
+            document.getElementById('legal-modal').classList.add('hidden');
+        }
+
+        function handleLegalBackdropClick(e) {
+            if (e.target.id === 'legal-modal') closeLegalModal();
         }
 
         function renderSettingsTags() {

@@ -2,182 +2,1003 @@
 <html lang="ja">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>契約リスト</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>SubscNote</title>
+
+    <!-- PWA設定 -->
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="icon.jpg">
+    <link rel="icon" href="icon.jpg">
+    <meta name="theme-color" content="#0b2149">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="SubscNote">
+
     <style>
-        body {
-            -webkit-tap-highlight-color: transparent;
-            background-color: #f8fafc;
-            color: #1e293b;
-            font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", sans-serif;
+        :root {
+            --brand: #0b2149;
+            --brand-light: #163770;
+            --accent: #3b5bdb;
+            --bg: #f1f5f9;
+            --surface: #ffffff;
+            --surface-soft: #f8fafc;
+            --border: #e2e8f0;
+            --text: #0f172a;
+            --text-sub: #64748b;
+            --text-muted: #94a3b8;
+            --danger: #e11d48;
+            --danger-bg: #fff1f2;
+            --warn: #b45309;
+            --warn-bg: #fef3c7;
+            --success: #047857;
+            --success-bg: #ecfdf5;
         }
-        .no-scrollbar::-webkit-scrollbar { display: none; }
-        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Segoe UI", sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .app-shell {
+            max-width: 480px;
+            margin: 0 auto;
+            min-height: 100vh;
+            min-height: 100dvh;
+            background: var(--bg);
+            display: flex;
+            flex-direction: column;
+            padding-bottom: calc(96px + env(safe-area-inset-bottom));
+        }
+
+        /* ヘッダー */
+        header {
+            background: var(--brand);
+            color: #ffffff;
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            padding: calc(12px + env(safe-area-inset-top)) 16px 14px;
+            box-shadow: 0 2px 10px rgba(11, 33, 73, 0.16);
+        }
+
+        .header-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .brand-btn {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: none;
+            border: none;
+            padding: 0;
+            color: inherit;
+            text-align: left;
+            cursor: pointer;
+            min-width: 0;
+        }
+
+        .app-icon-wrap {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            overflow: hidden;
+            flex-shrink: 0;
+            background: #163770;
+            border: 1.5px solid rgba(255, 255, 255, 0.22);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 16px;
+            color: #fff;
+        }
+
+        .app-icon-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .brand-title {
+            font-size: 16px;
+            font-weight: 800;
+            letter-spacing: 0.01em;
+            line-height: 1.2;
+            margin: 0;
+        }
+
+        .brand-sub {
+            font-size: 11px;
+            color: rgba(255, 255, 255, 0.78);
+            margin: 2px 0 0;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+
+        .icon-btn {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            border: none;
+            background: rgba(255, 255, 255, 0.14);
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background 0.15s;
+        }
+
+        .icon-btn.active {
+            background: #ffffff;
+            color: var(--brand);
+        }
+
+        .add-btn {
+            background: #ffffff;
+            color: var(--brand);
+            border: none;
+            border-radius: 999px;
+            padding: 8px 14px;
+            font-size: 12px;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+            transition: transform 0.1s;
+        }
+
+        .add-btn:active {
+            transform: scale(0.95);
+        }
+
+        /* サマリーバー */
+        .summary-bar {
+            margin-top: 12px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 14px;
+            padding: 10px 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .summary-col {
+            min-width: 0;
+        }
+
+        .summary-label {
+            font-size: 10px;
+            color: rgba(255, 255, 255, 0.72);
+            font-weight: 600;
+        }
+
+        .summary-value {
+            font-size: 19px;
+            font-weight: 800;
+            color: #ffffff;
+            line-height: 1.2;
+            margin-top: 2px;
+        }
+
+        .summary-right {
+            text-align: right;
+        }
+
+        .summary-sub-val {
+            font-size: 13px;
+            font-weight: 700;
+            color: rgba(255, 255, 255, 0.92);
+            margin-top: 2px;
+        }
+
+        /* メイン */
+        main {
+            flex: 1;
+            padding: 14px 16px 0;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* ステータス切替タブ（契約中 / 解約済み） */
+        .status-tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        .status-tab {
+            flex: 1;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            color: var(--text-sub);
+            border-radius: 12px;
+            padding: 8px 10px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .status-tab.active {
+            background: var(--brand);
+            color: #ffffff;
+            border-color: var(--brand);
+        }
+
+        .status-badge {
+            font-size: 10px;
+            padding: 1px 6px;
+            border-radius: 999px;
+            background: rgba(100, 116, 139, 0.14);
+        }
+
+        .status-tab.active .status-badge {
+            background: rgba(255, 255, 255, 0.22);
+            color: #ffffff;
+        }
+
+        /* コントロール行（グループ・ソート） */
+        .controls-wrap {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .segment {
+            display: flex;
+            background: #e2e8f0;
+            padding: 3px;
+            border-radius: 12px;
+        }
+
+        .segment-btn {
+            flex: 1;
+            border: none;
+            background: transparent;
+            color: var(--text-sub);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 7px 4px;
+            border-radius: 9px;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+
+        .segment-btn.active {
+            background: var(--surface);
+            color: var(--text);
+            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+        }
+
+        .sort-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .sort-label {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--text-sub);
+        }
+
+        .sort-select {
+            border: 1px solid var(--border);
+            background: var(--surface);
+            color: var(--text);
+            font-size: 12px;
+            font-weight: 600;
+            padding: 6px 10px;
+            border-radius: 10px;
+            outline: none;
+        }
+
+        /* 解約済み節約バナー */
+        .savings-banner {
+            background: var(--success-bg);
+            border: 1px solid #a7f3d0;
+            color: var(--success);
+            border-radius: 14px;
+            padding: 12px 14px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .savings-title {
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .savings-val {
+            font-size: 16px;
+            font-weight: 800;
+            margin-top: 2px;
+        }
+
+        /* リスト・カード */
+        .list-area {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .group-block {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 6px;
+        }
+
+        .group-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 4px 4px 0;
+        }
+
+        .group-title {
+            font-size: 12px;
+            font-weight: 800;
+            color: var(--text-sub);
+            margin: 0;
+        }
+
+        .group-sub {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--text-sub);
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 14px;
+            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+            cursor: pointer;
+            transition: background 0.12s;
+        }
+
+        .card:active {
+            background: var(--surface-soft);
+        }
+
+        .card.archived {
+            opacity: 0.84;
+            background: #fafafa;
+        }
+
+        .card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .card-left {
+            min-width: 0;
+            flex: 1;
+        }
+
+        .card-title-row {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .card-name {
+            font-size: 14px;
+            font-weight: 800;
+            color: var(--text);
+            margin: 0;
+            word-break: break-word;
+        }
+
+        .pill {
+            font-size: 10px;
+            font-weight: 700;
+            padding: 2px 7px;
+            border-radius: 6px;
+            background: #f1f5f9;
+            color: #475569;
+            white-space: nowrap;
+        }
+
+        .pill-cycle {
+            background: #eef2ff;
+            color: #3730a3;
+        }
+
+        .pill-warn {
+            background: var(--warn-bg);
+            color: var(--warn);
+        }
+
+        .pill-danger {
+            background: var(--danger-bg);
+            color: var(--danger);
+        }
+
+        .card-meta {
+            font-size: 12px;
+            color: var(--text-sub);
+            margin: 5px 0 0;
+        }
+
+        .card-right {
+            text-align: right;
+            flex-shrink: 0;
+        }
+
+        .card-amount {
+            font-size: 15px;
+            font-weight: 800;
+            color: var(--text);
+            line-height: 1.2;
+        }
+
+        .card-monthly-sub {
+            font-size: 10px;
+            font-weight: 700;
+            color: var(--accent);
+            margin-top: 2px;
+        }
+
+        .card-footer {
+            margin-top: 10px;
+            padding-top: 9px;
+            border-top: 1px solid #f1f5f9;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+            font-size: 11px;
+            color: var(--text-sub);
+        }
+
+        .card-dates {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .card-end-date {
+            font-weight: 700;
+            color: #334155;
+        }
+
+        .link-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--accent);
+            background: #eef2ff;
+            padding: 4px 9px;
+            border-radius: 8px;
+            text-decoration: none;
+        }
+
+        .card-memo {
+            margin: 8px 0 0;
+            font-size: 11px;
+            color: var(--text-muted);
+            line-height: 1.4;
+            word-break: break-word;
+        }
+
+        .empty-state {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 36px 20px;
+            text-align: center;
+            font-size: 12px;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        /* 設定ビュー */
+        .settings-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 12px;
+        }
+
+        .settings-title {
+            font-size: 15px;
+            font-weight: 800;
+            margin: 0;
+        }
+
+        .back-btn {
+            border: none;
+            background: none;
+            color: var(--accent);
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            padding: 4px 6px;
+        }
+
+        .panel {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 16px;
+            margin-bottom: 12px;
+        }
+
+        .panel h3 {
+            font-size: 14px;
+            font-weight: 800;
+            margin: 0 0 6px;
+        }
+
+        .panel p {
+            font-size: 12px;
+            color: var(--text-sub);
+            margin: 0 0 12px;
+            line-height: 1.5;
+        }
+
+        .tag-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 10px;
+        }
+
+        .tag-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #f1f5f9;
+            color: #334155;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 5px 10px;
+            border-radius: 999px;
+        }
+
+        .tag-del {
+            border: none;
+            background: none;
+            color: #94a3b8;
+            font-weight: 800;
+            font-size: 12px;
+            cursor: pointer;
+            padding: 0 2px;
+            line-height: 1;
+        }
+
+        .inline-add {
+            display: flex;
+            gap: 8px;
+        }
+
+        .inline-add input {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .btn {
+            width: 100%;
+            border: none;
+            border-radius: 12px;
+            padding: 12px 14px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-primary {
+            background: var(--brand);
+            color: #ffffff;
+        }
+
+        .btn-outline {
+            background: #ffffff;
+            color: var(--text);
+            border: 1px solid #cbd5e1;
+        }
+
+        .btn-danger-soft {
+            background: var(--danger-bg);
+            color: var(--danger);
+        }
+
+        .btn-warn-soft {
+            background: #f1f5f9;
+            color: #334155;
+        }
+
+        .btn-sm {
+            width: auto;
+            padding: 9px 14px;
+            font-size: 12px;
+            white-space: nowrap;
+        }
+
+        .btn-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        /* モーダル */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.55);
+            z-index: 50;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+        }
+
+        @media (min-width: 640px) {
+            .modal-backdrop {
+                align-items: center;
+                padding: 16px;
+            }
+        }
+
+        .modal-sheet {
+            background: var(--surface);
+            width: 100%;
+            max-width: 480px;
+            border-radius: 24px 24px 0 0;
+            padding: 20px 18px calc(24px + env(safe-area-inset-bottom));
+            max-height: 92vh;
+            overflow-y: auto;
+            box-shadow: 0 -4px 24px rgba(15, 23, 42, 0.2);
+        }
+
+        @media (min-width: 640px) {
+            .modal-sheet {
+                border-radius: 20px;
+                padding-bottom: 20px;
+            }
+        }
+
+        .modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 14px;
+        }
+
+        .modal-header h2 {
+            font-size: 16px;
+            font-weight: 800;
+            margin: 0;
+        }
+
+        .close-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: none;
+            background: #f1f5f9;
+            color: #64748b;
+            font-size: 14px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .form-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .form-row-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .field-label {
+            display: block;
+            font-size: 11px;
+            font-weight: 700;
+            color: #334155;
+            margin-bottom: 5px;
+        }
+
+        .input, .select {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            background: var(--surface-soft);
+            color: var(--text);
+            font-size: 14px;
+            font-family: inherit;
+            outline: none;
+        }
+
+        .input:focus, .select:focus {
+            border-color: var(--brand);
+            background: #ffffff;
+        }
+
+        .modal-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-top: 6px;
+        }
+
+        .modal-actions-row {
+            display: flex;
+            gap: 8px;
+        }
+
+        .offline-pill {
+            display: inline-block;
+            font-size: 10px;
+            font-weight: 700;
+            padding: 2px 7px;
+            border-radius: 999px;
+            background: rgba(16, 185, 129, 0.22);
+            color: #a7f3d0;
+            margin-left: 6px;
+            vertical-align: middle;
+        }
     </style>
 </head>
-<body class="antialiased">
-
-    <div class="max-w-[480px] mx-auto min-h-screen bg-slate-50 shadow-sm relative flex flex-col pb-24">
-
+<body>
+    <div class="app-shell">
         <!-- ヘッダー -->
-        <header class="bg-white/95 backdrop-blur-md sticky top-0 z-20 border-b border-slate-200 px-4 py-3 flex items-center justify-between gap-2">
-            <div class="flex items-center gap-2.5 min-w-0">
-                <button type="button" onclick="switchTab('list')" class="w-8 h-8 rounded-xl bg-slate-900 text-white flex items-center justify-center font-bold text-sm flex-shrink-0">
-                    契
+        <header>
+            <div class="header-top">
+                <button type="button" class="brand-btn" onclick="switchView('list')">
+                    <div class="app-icon-wrap" id="brand-icon-wrap">
+                        <img src="icon.jpg" alt="SubscNote" onerror="this.remove(); document.getElementById('brand-icon-wrap').textContent='S';">
+                    </div>
+                    <div style="min-width:0;">
+                        <h1 class="brand-title">SubscNote</h1>
+                        <p class="brand-sub">契約中: <span id="header-count">0</span>件</p>
+                    </div>
                 </button>
-                <div class="min-w-0">
-                    <h1 class="text-sm font-bold text-slate-900 leading-tight">契約リスト</h1>
-                    <p class="text-[11px] text-slate-500 truncate mt-0.5">
-                        契約中: <span id="contract-count" class="font-bold text-slate-700">0</span>件 ・ 合計: <span id="total-amount" class="font-bold text-indigo-600">¥0</span>
-                    </p>
+
+                <div class="header-actions">
+                    <button type="button" id="btn-settings" class="icon-btn" onclick="toggleSettings()" title="設定・バックアップ" aria-label="設定">
+                        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                        </svg>
+                    </button>
+                    <button type="button" class="add-btn" onclick="openModal()">＋ 追加</button>
                 </div>
             </div>
 
-            <div class="flex items-center gap-2 flex-shrink-0">
-                <button type="button" onclick="toggleSettingsTab()" id="btn-settings-toggle" title="バックアップ・設定" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition-colors">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
-                    </svg>
-                </button>
-                <button type="button" onclick="openModal()" class="bg-indigo-600 hover:bg-indigo-700 active:scale-95 text-white text-xs font-bold px-3.5 py-2 rounded-full shadow-xs transition-all">
-                    ＋ 追加
-                </button>
+            <div class="summary-bar">
+                <div class="summary-col">
+                    <div class="summary-label">月あたりの固定費（換算）</div>
+                    <div class="summary-value" id="total-monthly">¥0</div>
+                </div>
+                <div class="summary-col summary-right">
+                    <div class="summary-label">年間見込み</div>
+                    <div class="summary-sub-val" id="total-yearly">¥0 / 年</div>
+                </div>
             </div>
         </header>
 
-        <!-- メインコンテンツ -->
-        <main class="flex-1 px-4 pt-4">
-
-            <!-- タブ1: 一覧ビュー -->
-            <div id="view-list" class="space-y-3.5">
-                <!-- 表示モード切替 -->
-                <div class="flex bg-slate-200/80 p-1 rounded-xl text-xs font-bold">
-                    <button type="button" onclick="setGroupMode('all')" id="mode-all" class="flex-1 py-1.5 rounded-lg bg-white text-slate-900 shadow-2xs transition-all">すべて</button>
-                    <button type="button" onclick="setGroupMode('method')" id="mode-method" class="flex-1 py-1.5 rounded-lg text-slate-500 transition-all">支払い方法別</button>
-                    <button type="button" onclick="setGroupMode('category')" id="mode-category" class="flex-1 py-1.5 rounded-lg text-slate-500 transition-all">カテゴリ別</button>
-                </div>
-
-                <!-- リスト描画エリア -->
-                <div id="list-container" class="space-y-3"></div>
-            </div>
-
-            <!-- タブ2: バックアップ・管理ビュー -->
-            <div id="view-settings" class="hidden space-y-4">
-                <div class="flex items-center justify-between">
-                    <h2 class="text-sm font-bold text-slate-800">バックアップ・設定</h2>
-                    <button type="button" onclick="switchTab('list')" class="text-xs font-bold text-indigo-600 py-1 px-2">
-                        ← 一覧に戻る
+        <main>
+            <!-- 一覧ビュー -->
+            <div id="view-list">
+                <!-- 契約中 / 解約済み -->
+                <div class="status-tabs">
+                    <button type="button" id="status-active" class="status-tab active" onclick="setStatusFilter('active')">
+                        契約中 <span class="status-badge" id="badge-active">0</span>
+                    </button>
+                    <button type="button" id="status-archived" class="status-tab" onclick="setStatusFilter('archived')">
+                        解約済み <span class="status-badge" id="badge-archived">0</span>
                     </button>
                 </div>
 
-                <div class="bg-white rounded-2xl p-5 border border-slate-200 space-y-3">
-                    <h3 class="text-sm font-bold text-slate-800">データのバックアップ・復元</h3>
-                    <p class="text-xs text-slate-500 leading-relaxed">
-                        登録した契約リストをJSONファイルとして保存したり、保存したファイルから復元したりできます。
-                    </p>
-                    <div class="space-y-2 pt-1">
-                        <button type="button" onclick="exportJSON()" class="w-full py-3 px-4 rounded-xl bg-slate-900 text-white font-bold text-xs">
-                            バックアップを保存（JSON）
-                        </button>
-                        <button type="button" onclick="document.getElementById('import-file').click()" class="w-full py-3 px-4 rounded-xl bg-white border border-slate-300 text-slate-700 font-bold text-xs">
-                            バックアップから復元
-                        </button>
+                <!-- 解約済みサマリー -->
+                <div id="savings-banner" class="savings-banner hidden">
+                    <div>
+                        <div class="savings-title">解約による節約効果（月換算）</div>
+                        <div class="savings-val" id="savings-monthly">¥0 / 月</div>
+                    </div>
+                    <div style="text-align:right;">
+                        <div class="savings-title">年間節約</div>
+                        <div style="font-size:13px;font-weight:800;margin-top:2px;" id="savings-yearly">¥0 / 年</div>
+                    </div>
+                </div>
+
+                <!-- グループ切替 & 並び替え -->
+                <div class="controls-wrap">
+                    <div class="segment">
+                        <button type="button" id="mode-all" class="segment-btn active" onclick="setGroupMode('all')">すべて</button>
+                        <button type="button" id="mode-method" class="segment-btn" onclick="setGroupMode('method')">支払い方法別</button>
+                        <button type="button" id="mode-category" class="segment-btn" onclick="setGroupMode('category')">カテゴリ別</button>
+                    </div>
+
+                    <div class="sort-row">
+                        <span class="sort-label">並び替え</span>
+                        <select id="sort-select" class="sort-select" onchange="setSortMode(this.value)">
+                            <option value="default">登録順</option>
+                            <option value="amount_desc">金額が高い順（月換算）</option>
+                            <option value="day_asc">支払日が近い順</option>
+                            <option value="end_asc">解約予定日が近い順</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="list-container" class="list-area"></div>
+            </div>
+
+            <!-- 設定ビュー -->
+            <div id="view-settings" class="hidden">
+                <div class="settings-head">
+                    <h2 class="settings-title">設定・バックアップ</h2>
+                    <button type="button" class="back-btn" onclick="switchView('list')">← 一覧に戻る</button>
+                </div>
+
+                <!-- 支払い方法カスタマイズ -->
+                <div class="panel">
+                    <h3>支払い方法の編集</h3>
+                    <p>よく使うクレジットカードや引き落とし口座を自由に追加・削除できます。</p>
+                    <div id="methods-tags" class="tag-list"></div>
+                    <div class="inline-add">
+                        <input type="text" id="new-method-input" class="input" placeholder="例：楽天カード、三井住友NL">
+                        <button type="button" class="btn btn-primary btn-sm" onclick="addCustomOption('method')">追加</button>
+                    </div>
+                </div>
+
+                <!-- カテゴリカスタマイズ -->
+                <div class="panel">
+                    <h3>カテゴリの編集</h3>
+                    <p>分類用のカテゴリを自由に追加・削除できます。</p>
+                    <div id="categories-tags" class="tag-list"></div>
+                    <div class="inline-add">
+                        <input type="text" id="new-category-input" class="input" placeholder="例：学習、ジム、音楽">
+                        <button type="button" class="btn btn-primary btn-sm" onclick="addCustomOption('category')">追加</button>
+                    </div>
+                </div>
+
+                <!-- バックアップ・復元 -->
+                <div class="panel">
+                    <h3>データのバックアップ・復元</h3>
+                    <p>契約データとカスタム設定をJSONファイルで保存・復元できます。機種変更時にも便利です。</p>
+                    <div class="btn-stack">
+                        <button type="button" class="btn btn-primary" onclick="exportJSON()">バックアップを保存（JSON）</button>
+                        <button type="button" class="btn btn-outline" onclick="document.getElementById('import-file').click()">バックアップから復元</button>
                         <input type="file" id="import-file" accept=".json,application/json" onchange="importJSON(event)" class="hidden">
                     </div>
                 </div>
 
-                <div class="bg-white rounded-2xl p-5 border border-slate-200 space-y-3">
-                    <h3 class="text-sm font-bold text-slate-800">データリセット</h3>
-                    <p class="text-xs text-slate-500">登録されている契約データをすべて削除して空にします。</p>
-                    <button type="button" onclick="clearAllData()" class="w-full py-2.5 px-4 rounded-xl bg-rose-50 text-rose-600 font-bold text-xs">
-                        すべて空にする
-                    </button>
+                <!-- データリセット -->
+                <div class="panel">
+                    <h3>データリセット</h3>
+                    <p>登録されている契約データをすべて削除して空にします（元に戻せません）。</p>
+                    <button type="button" class="btn btn-danger-soft" onclick="clearAllData()">契約データをすべて空にする</button>
                 </div>
             </div>
-
         </main>
-
     </div>
 
     <!-- 追加・編集モーダル -->
-    <div id="item-modal" class="fixed inset-0 bg-slate-900/50 z-50 hidden flex items-end sm:items-center justify-center">
-        <div class="bg-white w-full max-w-[480px] rounded-t-3xl sm:rounded-2xl p-5 shadow-xl max-h-[92vh] overflow-y-auto">
-            <div class="flex justify-between items-center mb-4">
-                <h2 id="modal-title" class="text-base font-bold text-slate-900">契約を追加</h2>
-                <button type="button" onclick="closeModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-500 font-bold text-sm">✕</button>
+    <div id="item-modal" class="modal-backdrop hidden" onclick="handleBackdropClick(event)">
+        <div class="modal-sheet">
+            <div class="modal-header">
+                <h2 id="modal-title">契約を追加</h2>
+                <button type="button" class="close-btn" onclick="closeModal()">✕</button>
             </div>
 
-            <form id="contract-form" onsubmit="saveForm(event)" class="space-y-3.5">
+            <form id="contract-form" class="form-grid" onsubmit="saveForm(event)">
                 <input type="hidden" id="field-id">
 
                 <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1">サービス・契約名 *</label>
-                    <input type="text" id="field-name" required placeholder="例：Wi-Fi、Amazonプライム、家賃" class="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm">
+                    <label class="field-label" for="field-name">サービス・契約名 *</label>
+                    <input type="text" id="field-name" class="input" required placeholder="例：Spotify、Wi-Fi、家賃">
                 </div>
 
-                <div class="grid grid-cols-2 gap-3">
+                <div class="form-row-2">
                     <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1">金額目安（円）</label>
-                        <input type="number" id="field-amount" min="0" placeholder="2684" class="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm">
+                        <label class="field-label" for="field-amount">金額（円）</label>
+                        <input type="number" id="field-amount" class="input" min="0" inputmode="numeric" placeholder="980">
                     </div>
                     <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1">支払日・引落日</label>
-                        <select id="field-day" class="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm"></select>
-                    </div>
-                </div>
-
-                <div class="grid grid-cols-2 gap-3">
-                    <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1">支払い方法</label>
-                        <select id="field-method" class="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm">
-                            <option value="クレカ（10日払い）">クレカ（10日払い）</option>
-                            <option value="クレカ（25日払い）">クレカ（25日払い）</option>
-                            <option value="口座振替">口座振替</option>
-                            <option value="デビットカード">デビットカード</option>
-                            <option value="振込">振込</option>
-                            <option value="現金">現金</option>
-                            <option value="PayPay / QR">PayPay / QR</option>
-                            <option value="その他">その他</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1">カテゴリ</label>
-                        <select id="field-category" class="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm">
-                            <option value="サブスク">サブスク</option>
-                            <option value="住居費">住居費</option>
-                            <option value="通信費">通信費</option>
-                            <option value="光熱費">光熱費</option>
-                            <option value="保険・税金">保険・税金</option>
-                            <option value="その他">その他</option>
+                        <label class="field-label" for="field-cycle">支払いサイクル</label>
+                        <select id="field-cycle" class="select">
+                            <option value="monthly">月額（毎月）</option>
+                            <option value="yearly">年額（÷12で月換算）</option>
+                            <option value="bimonthly">隔月（÷2で月換算）</option>
                         </select>
                     </div>
                 </div>
 
-                <div class="grid grid-cols-2 gap-3">
+                <div class="form-row-2">
                     <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1">契約開始日（任意）</label>
-                        <input type="date" id="field-start-date" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs">
+                        <label class="field-label" for="field-method">支払い方法</label>
+                        <select id="field-method" class="select"></select>
                     </div>
                     <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1">解約予定日（任意）</label>
-                        <input type="date" id="field-end-date" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs">
+                        <label class="field-label" for="field-category">カテゴリ</label>
+                        <select id="field-category" class="select"></select>
                     </div>
                 </div>
 
                 <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1">メモ（任意）</label>
-                    <input type="text" id="field-memo" placeholder="例：年払いプラン、解約手続きはWebから" class="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm">
+                    <label class="field-label" for="field-day">支払日・引落日</label>
+                    <select id="field-day" class="select"></select>
                 </div>
 
-                <div class="pt-2 flex gap-2">
-                    <button type="button" id="btn-delete" onclick="deleteCurrentItem()" class="hidden px-4 py-3 rounded-xl bg-rose-50 text-rose-600 font-bold text-xs">
-                        削除
-                    </button>
-                    <button type="submit" class="flex-1 py-3 rounded-xl bg-indigo-600 text-white font-bold text-sm">
-                        保存する
-                    </button>
+                <div class="form-row-2">
+                    <div>
+                        <label class="field-label" for="field-start-date">契約開始日（任意）</label>
+                        <input type="date" id="field-start-date" class="input">
+                    </div>
+                    <div>
+                        <label class="field-label" for="field-end-date">解約予定日（任意）</label>
+                        <input type="date" id="field-end-date" class="input">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="field-label" for="field-url">管理・解約ページURL（任意）</label>
+                    <input type="url" id="field-url" class="input" placeholder="https://...">
+                </div>
+
+                <div>
+                    <label class="field-label" for="field-memo">メモ（任意）</label>
+                    <input type="text" id="field-memo" class="input" placeholder="例：年払いプラン、マイページから解約">
+                </div>
+
+                <div class="modal-actions">
+                    <button type="submit" class="btn btn-primary">保存する</button>
+                    <div id="edit-extra-actions" class="modal-actions-row hidden">
+                        <button type="button" id="btn-archive" class="btn btn-warn-soft" onclick="toggleArchiveCurrent()">解約済みに移動</button>
+                        <button type="button" id="btn-delete" class="btn btn-danger-soft" style="width:auto;padding:12px 18px;" onclick="deleteCurrentItem()">削除</button>
+                    </div>
                 </div>
             </form>
         </div>
@@ -185,66 +1006,141 @@
 
     <script>
         const STORAGE_KEY = 'simple_contracts_v1';
-        let contracts = [];
-        let groupMode = 'all';
-        let currentTab = 'list';
+        const METHODS_KEY = 'subscnote_methods_v1';
+        const CATEGORIES_KEY = 'subscnote_categories_v1';
+
+        const DEFAULT_METHODS = [
+            'クレカ（10日払い）',
+            'クレカ（25日払い）',
+            '口座振替',
+            'デビットカード',
+            '振込',
+            '現金',
+            'PayPay / QR',
+            'その他'
+        ];
+
+        const DEFAULT_CATEGORIES = [
+            'サブスク',
+            '住居費',
+            '通信費',
+            '光熱費',
+            '保険・税金',
+            'その他'
+        ];
 
         const SAMPLE_DATA = [
             {
                 id: 'c1',
                 name: '家賃',
                 amount: 14100,
+                cycle: 'monthly',
                 day: '',
                 method: '口座振替',
                 category: '住居費',
                 startDate: '2025-10-01',
                 endDate: '',
-                memo: '学生宿舎'
+                url: '',
+                memo: '学生宿舎',
+                status: 'active'
             },
             {
                 id: 'c2',
                 name: 'Wi-Fi',
                 amount: 2684,
+                cycle: 'monthly',
                 day: '10',
                 method: 'クレカ（10日払い）',
                 category: '通信費',
                 startDate: '2025-04-01',
                 endDate: '2027-03-31',
-                memo: '10日クレカ引き落とし'
+                url: '',
+                memo: '10日クレカ引き落とし',
+                status: 'active'
             },
             {
                 id: 'c3',
                 name: 'Amazonプライム',
-                amount: 600,
+                amount: 5900,
+                cycle: 'yearly',
                 day: '',
                 method: 'クレカ（10日払い）',
                 category: 'サブスク',
                 startDate: '',
                 endDate: '',
-                memo: ''
+                url: 'https://www.amazon.co.jp/gp/primecentral',
+                memo: '年額プラン',
+                status: 'active'
             }
         ];
 
-        function loadData() {
+        let contracts = [];
+        let customMethods = [];
+        let customCategories = [];
+        let currentView = 'list';
+        let statusFilter = 'active';
+        let groupMode = 'all';
+        let sortMode = 'default';
+
+        function normalizeItem(item) {
+            return {
+                id: item.id || ('c_' + Date.now() + Math.random().toString(36).slice(2, 6)),
+                name: item.name || '',
+                amount: item.amount !== undefined && item.amount !== null ? item.amount : '',
+                cycle: item.cycle || 'monthly',
+                day: item.day || '',
+                method: item.method || 'その他',
+                category: item.category || 'その他',
+                startDate: item.startDate || '',
+                endDate: item.endDate || '',
+                url: item.url || '',
+                memo: item.memo || '',
+                status: item.status === 'archived' ? 'archived' : 'active'
+            };
+        }
+
+        function loadAll() {
             try {
                 const raw = localStorage.getItem(STORAGE_KEY);
                 if (raw) {
-                    contracts = JSON.parse(raw);
+                    const parsed = JSON.parse(raw);
+                    contracts = Array.isArray(parsed) ? parsed.map(normalizeItem) : SAMPLE_DATA.map(normalizeItem);
                 } else {
-                    contracts = [...SAMPLE_DATA];
-                    saveData();
+                    contracts = SAMPLE_DATA.map(normalizeItem);
+                    saveContracts();
                 }
             } catch (e) {
-                contracts = [...SAMPLE_DATA];
+                contracts = SAMPLE_DATA.map(normalizeItem);
+            }
+
+            try {
+                const m = JSON.parse(localStorage.getItem(METHODS_KEY));
+                customMethods = Array.isArray(m) && m.length ? m : [...DEFAULT_METHODS];
+            } catch (e) {
+                customMethods = [...DEFAULT_METHODS];
+            }
+
+            try {
+                const c = JSON.parse(localStorage.getItem(CATEGORIES_KEY));
+                customCategories = Array.isArray(c) && c.length ? c : [...DEFAULT_CATEGORIES];
+            } catch (e) {
+                customCategories = [...DEFAULT_CATEGORIES];
             }
         }
 
-        function saveData() {
+        function saveContracts() {
             try {
                 localStorage.setItem(STORAGE_KEY, JSON.stringify(contracts));
             } catch (e) {
-                alert('保存に失敗しました');
+                alert('データの保存に失敗しました');
             }
+        }
+
+        function saveOptions() {
+            try {
+                localStorage.setItem(METHODS_KEY, JSON.stringify(customMethods));
+                localStorage.setItem(CATEGORIES_KEY, JSON.stringify(customCategories));
+            } catch (e) {}
         }
 
         function esc(str) {
@@ -252,139 +1148,230 @@
                 .replace(/&/g, '&amp;')
                 .replace(/</g, '&lt;')
                 .replace(/>/g, '&gt;')
-                .replace(/"/g, '&quot;');
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
         }
 
-        function switchTab(tab) {
-            currentTab = tab;
-            document.getElementById('view-list').classList.toggle('hidden', tab !== 'list');
-            document.getElementById('view-settings').classList.toggle('hidden', tab !== 'settings');
-            const btn = document.getElementById('btn-settings-toggle');
-            if (tab === 'settings') {
-                btn.className = 'w-8 h-8 rounded-full bg-indigo-100 text-indigo-600 flex items-center justify-center transition-colors';
-            } else {
-                btn.className = 'w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition-colors';
-            }
+        function getMonthlyAmount(item) {
+            const val = Number(item.amount);
+            if (item.amount === '' || item.amount === null || isNaN(val) || val <= 0) return 0;
+            if (item.cycle === 'yearly') return val / 12;
+            if (item.cycle === 'bimonthly') return val / 2;
+            return val;
         }
 
-        function toggleSettingsTab() {
-            switchTab(currentTab === 'settings' ? 'list' : 'settings');
+        function calcMonthlyTotal(list) {
+            return Math.round(list.reduce((sum, item) => sum + getMonthlyAmount(item), 0));
+        }
+
+        function cycleLabel(cycle) {
+            if (cycle === 'yearly') return '年額';
+            if (cycle === 'bimonthly') return '隔月';
+            return '月額';
+        }
+
+        function switchView(view) {
+            currentView = view;
+            document.getElementById('view-list').classList.toggle('hidden', view !== 'list');
+            document.getElementById('view-settings').classList.toggle('hidden', view !== 'settings');
+            document.getElementById('btn-settings').classList.toggle('active', view === 'settings');
+            if (view === 'settings') renderSettingsTags();
+        }
+
+        function toggleSettings() {
+            switchView(currentView === 'settings' ? 'list' : 'settings');
+        }
+
+        function setStatusFilter(status) {
+            statusFilter = status;
+            document.getElementById('status-active').classList.toggle('active', status === 'active');
+            document.getElementById('status-archived').classList.toggle('active', status === 'archived');
+            renderList();
         }
 
         function setGroupMode(mode) {
             groupMode = mode;
             ['all', 'method', 'category'].forEach(m => {
-                const btn = document.getElementById('mode-' + m);
-                btn.className = m === mode
-                    ? 'flex-1 py-1.5 rounded-lg bg-white text-slate-900 shadow-2xs transition-all'
-                    : 'flex-1 py-1.5 rounded-lg text-slate-500 transition-all';
+                document.getElementById('mode-' + m).classList.toggle('active', m === mode);
             });
             renderList();
         }
 
-        function getEndBadge(endDateStr) {
-            if (!endDateStr) return '';
+        function setSortMode(mode) {
+            sortMode = mode;
+            renderList();
+        }
+
+        function getDaysUntilPayment(dayStr) {
+            const d = Number(dayStr);
+            if (!d || isNaN(d)) return 999;
+            const today = new Date().getDate();
+            return d >= today ? (d - today) : (31 - today + d);
+        }
+
+        function sortList(list) {
+            const arr = [...list];
+            if (sortMode === 'amount_desc') {
+                arr.sort((a, b) => getMonthlyAmount(b) - getMonthlyAmount(a));
+            } else if (sortMode === 'day_asc') {
+                arr.sort((a, b) => getDaysUntilPayment(a.day) - getDaysUntilPayment(b.day));
+            } else if (sortMode === 'end_asc') {
+                arr.sort((a, b) => {
+                    if (!a.endDate && !b.endDate) return 0;
+                    if (!a.endDate) return 1;
+                    if (!b.endDate) return -1;
+                    return a.endDate.localeCompare(b.endDate);
+                });
+            }
+            return arr;
+        }
+
+        function getEndBadge(endDateStr, status) {
+            if (!endDateStr || status === 'archived') return '';
             const today = new Date();
             today.setHours(0, 0, 0, 0);
             const target = new Date(endDateStr + 'T00:00:00');
             const diffDays = Math.ceil((target - today) / (1000 * 60 * 60 * 24));
             if (diffDays < 0) {
-                return `<span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-rose-100 text-rose-700">解約予定日経過</span>`;
+                return `<span class="pill pill-danger">解約予定日経過</span>`;
             }
             if (diffDays <= 45) {
-                return `<span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-amber-100 text-amber-800">あと${diffDays}日で解約予定</span>`;
+                return `<span class="pill pill-warn">あと${diffDays}日で解約予定</span>`;
             }
             return '';
         }
 
-        function renderCard(item) {
-            const amountText = item.amount !== '' && item.amount !== null
-                ? '¥' + Number(item.amount).toLocaleString('ja-JP')
-                : '変動';
-            const dayText = item.day ? `毎月${esc(item.day)}日` : '日付なし';
-            const endBadge = getEndBadge(item.endDate);
+        function safeUrl(url) {
+            const trimmed = (url || '').trim();
+            if (!trimmed) return '';
+            if (/^https?:\/\//i.test(trimmed)) return trimmed;
+            return 'https://' + trimmed;
+        }
 
-            let dateHtml = '';
-            if (item.startDate || item.endDate) {
-                const s = item.startDate ? `開始: ${esc(item.startDate)}` : '';
-                const e = item.endDate ? `解約予定: ${esc(item.endDate)}` : '';
-                dateHtml = `<div class="mt-2 pt-2 border-t border-slate-100 flex flex-wrap gap-x-3 gap-y-1 text-[11px] text-slate-500">
-                    ${s ? `<span>${s}</span>` : ''}
-                    ${e ? `<span class="font-semibold text-slate-700">${e}</span>` : ''}
-                </div>`;
+        function renderCard(item) {
+            const hasAmount = item.amount !== '' && item.amount !== null && !isNaN(Number(item.amount));
+            const rawAmountText = hasAmount ? '¥' + Number(item.amount).toLocaleString('ja-JP') : '変動';
+            const monthlyVal = Math.round(getMonthlyAmount(item));
+            const isNonMonthly = item.cycle === 'yearly' || item.cycle === 'bimonthly';
+
+            const dayText = item.day
+                ? (item.cycle === 'yearly' ? `支払日: ${esc(item.day)}日` : `毎月${esc(item.day)}日`)
+                : '日付なし';
+
+            const endBadge = getEndBadge(item.endDate, item.status);
+            const cyclePill = isNonMonthly ? `<span class="pill pill-cycle">${cycleLabel(item.cycle)}</span>` : '';
+            const linkHref = safeUrl(item.url);
+
+            const hasFooter = item.startDate || item.endDate || linkHref;
+            let footerHtml = '';
+            if (hasFooter) {
+                const s = item.startDate ? `<span>開始: ${esc(item.startDate)}</span>` : '';
+                const e = item.endDate ? `<span class="card-end-date">解約予定: ${esc(item.endDate)}</span>` : '';
+                const linkBtn = linkHref
+                    ? `<a href="${esc(linkHref)}" target="_blank" rel="noopener noreferrer" class="link-chip" onclick="event.stopPropagation()">🔗 管理ページ</a>`
+                    : '';
+                footerHtml = `
+                    <div class="card-footer">
+                        <div class="card-dates">${s}${e}</div>
+                        ${linkBtn}
+                    </div>
+                `;
             }
 
             return `
-                <div onclick="openModal('${esc(item.id)}')" class="bg-white rounded-2xl p-4 border border-slate-200/90 shadow-2xs active:bg-slate-50 transition-colors cursor-pointer">
-                    <div class="flex justify-between items-start gap-2">
-                        <div class="min-w-0">
-                            <div class="flex items-center gap-1.5 flex-wrap">
-                                <h3 class="text-sm font-bold text-slate-900">${esc(item.name)}</h3>
-                                <span class="text-[10px] font-semibold px-2 py-0.5 rounded-md bg-slate-100 text-slate-600">${esc(item.category)}</span>
+                <div class="card ${item.status === 'archived' ? 'archived' : ''}" onclick="openModal('${esc(item.id)}')">
+                    <div class="card-top">
+                        <div class="card-left">
+                            <div class="card-title-row">
+                                <h3 class="card-name">${esc(item.name)}</h3>
+                                <span class="pill">${esc(item.category)}</span>
+                                ${cyclePill}
                                 ${endBadge}
                             </div>
-                            <p class="text-xs text-slate-500 mt-1">
-                                ${esc(item.method)} ・ ${dayText}
-                            </p>
+                            <p class="card-meta">${esc(item.method)} ・ ${dayText}</p>
                         </div>
-                        <div class="text-right flex-shrink-0">
-                            <span class="text-sm font-bold text-slate-900">${amountText}</span>
+                        <div class="card-right">
+                            <div class="card-amount">${rawAmountText}</div>
+                            ${isNonMonthly && hasAmount ? `<div class="card-monthly-sub">月換算 ¥${monthlyVal.toLocaleString('ja-JP')}</div>` : ''}
                         </div>
                     </div>
-                    ${dateHtml}
-                    ${item.memo ? `<p class="mt-1.5 text-[11px] text-slate-400">メモ: ${esc(item.memo)}</p>` : ''}
+                    ${footerHtml}
+                    ${item.memo ? `<p class="card-memo">メモ: ${esc(item.memo)}</p>` : ''}
                 </div>
             `;
         }
 
-        function calcTotal(list) {
-            return list.reduce((sum, item) => {
-                const val = Number(item.amount);
-                return sum + (isNaN(val) ? 0 : val);
-            }, 0);
-        }
-
         function renderList() {
-            document.getElementById('contract-count').textContent = contracts.length;
-            const total = calcTotal(contracts);
-            document.getElementById('total-amount').textContent = '¥' + total.toLocaleString('ja-JP');
+            const activeList = contracts.filter(c => c.status !== 'archived');
+            const archivedList = contracts.filter(c => c.status === 'archived');
 
+            const activeMonthly = calcMonthlyTotal(activeList);
+            const activeYearly = activeMonthly * 12;
+
+            document.getElementById('header-count').textContent = activeList.length;
+            document.getElementById('total-monthly').textContent = '¥' + activeMonthly.toLocaleString('ja-JP');
+            document.getElementById('total-yearly').textContent = '¥' + activeYearly.toLocaleString('ja-JP') + ' / 年';
+            document.getElementById('badge-active').textContent = activeList.length;
+            document.getElementById('badge-archived').textContent = archivedList.length;
+
+            const savingsBanner = document.getElementById('savings-banner');
+            if (statusFilter === 'archived' && archivedList.length > 0) {
+                const savedMonthly = calcMonthlyTotal(archivedList);
+                document.getElementById('savings-monthly').textContent = '¥' + savedMonthly.toLocaleString('ja-JP') + ' / 月';
+                document.getElementById('savings-yearly').textContent = '¥' + (savedMonthly * 12).toLocaleString('ja-JP') + ' / 年';
+                savingsBanner.classList.remove('hidden');
+            } else {
+                savingsBanner.classList.add('hidden');
+            }
+
+            const targetList = sortList(statusFilter === 'archived' ? archivedList : activeList);
             const container = document.getElementById('list-container');
 
-            if (contracts.length === 0) {
-                container.innerHTML = `<div class="bg-white rounded-2xl p-8 border border-slate-200 text-center text-xs text-slate-400">
-                    契約が登録されていません。右上の「＋ 追加」から登録できます。
-                </div>`;
+            if (targetList.length === 0) {
+                const msg = statusFilter === 'archived'
+                    ? '解約済みの契約はまだありません。<br>契約の編集画面から「解約済みに移動」できます。'
+                    : '契約が登録されていません。<br>右上の「＋ 追加」から登録できます。';
+                container.innerHTML = `<div class="empty-state">${msg}</div>`;
                 return;
             }
 
             if (groupMode === 'all') {
-                container.innerHTML = contracts.map(renderCard).join('');
+                container.innerHTML = targetList.map(renderCard).join('');
                 return;
             }
 
             const key = groupMode === 'method' ? 'method' : 'category';
             const groups = {};
-            contracts.forEach(item => {
+            targetList.forEach(item => {
                 const label = item[key] || '未分類';
                 if (!groups[label]) groups[label] = [];
                 groups[label].push(item);
             });
 
             container.innerHTML = Object.entries(groups).map(([groupName, list]) => {
-                const subTotal = calcTotal(list);
+                const subMonthly = calcMonthlyTotal(list);
                 return `
-                    <div class="space-y-2 pt-1">
-                        <div class="flex items-center justify-between px-1">
-                            <h2 class="text-xs font-bold text-slate-600">${esc(groupName)}</h2>
-                            <span class="text-[11px] font-semibold text-slate-500">${list.length}件 ・ ¥${subTotal.toLocaleString('ja-JP')}</span>
+                    <div class="group-block">
+                        <div class="group-header">
+                            <h2 class="group-title">${esc(groupName)}</h2>
+                            <span class="group-sub">${list.length}件 ・ 月換算 ¥${subMonthly.toLocaleString('ja-JP')}</span>
                         </div>
-                        <div class="space-y-2.5">
-                            ${list.map(renderCard).join('')}
-                        </div>
+                        ${list.map(renderCard).join('')}
                     </div>
                 `;
             }).join('');
+        }
+
+        function populateSelects(currentMethod = '', currentCategory = '') {
+            const mSel = document.getElementById('field-method');
+            const methods = [...customMethods];
+            if (currentMethod && !methods.includes(currentMethod)) methods.push(currentMethod);
+            mSel.innerHTML = methods.map(m => `<option value="${esc(m)}">${esc(m)}</option>`).join('');
+
+            const cSel = document.getElementById('field-category');
+            const categories = [...customCategories];
+            if (currentCategory && !categories.includes(currentCategory)) categories.push(currentCategory);
+            cSel.innerHTML = categories.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join('');
         }
 
         function initDaySelect() {
@@ -398,33 +1385,42 @@
 
         function openModal(id = null) {
             const modal = document.getElementById('item-modal');
-            const delBtn = document.getElementById('btn-delete');
+            const extraActions = document.getElementById('edit-extra-actions');
+            const archiveBtn = document.getElementById('btn-archive');
+
             if (id) {
                 const item = contracts.find(c => c.id === id);
                 if (!item) return;
+                populateSelects(item.method, item.category);
                 document.getElementById('modal-title').textContent = '契約を編集';
                 document.getElementById('field-id').value = item.id;
                 document.getElementById('field-name').value = item.name;
                 document.getElementById('field-amount').value = item.amount;
+                document.getElementById('field-cycle').value = item.cycle || 'monthly';
                 document.getElementById('field-day').value = item.day || '';
-                document.getElementById('field-method').value = item.method || 'クレカ（10日払い）';
-                document.getElementById('field-category').value = item.category || 'サブスク';
+                document.getElementById('field-method').value = item.method || customMethods[0];
+                document.getElementById('field-category').value = item.category || customCategories[0];
                 document.getElementById('field-start-date').value = item.startDate || '';
                 document.getElementById('field-end-date').value = item.endDate || '';
+                document.getElementById('field-url').value = item.url || '';
                 document.getElementById('field-memo').value = item.memo || '';
-                delBtn.classList.remove('hidden');
+                archiveBtn.textContent = item.status === 'archived' ? '契約中に戻す' : '解約済みに移動';
+                extraActions.classList.remove('hidden');
             } else {
+                populateSelects();
                 document.getElementById('modal-title').textContent = '契約を追加';
                 document.getElementById('field-id').value = '';
                 document.getElementById('field-name').value = '';
                 document.getElementById('field-amount').value = '';
+                document.getElementById('field-cycle').value = 'monthly';
                 document.getElementById('field-day').value = '';
-                document.getElementById('field-method').value = 'クレカ（10日払い）';
-                document.getElementById('field-category').value = 'サブスク';
+                document.getElementById('field-method').value = customMethods[0] || 'その他';
+                document.getElementById('field-category').value = customCategories[0] || 'サブスク';
                 document.getElementById('field-start-date').value = '';
                 document.getElementById('field-end-date').value = '';
+                document.getElementById('field-url').value = '';
                 document.getElementById('field-memo').value = '';
-                delBtn.classList.add('hidden');
+                extraActions.classList.add('hidden');
             }
             modal.classList.remove('hidden');
         }
@@ -433,19 +1429,28 @@
             document.getElementById('item-modal').classList.add('hidden');
         }
 
+        function handleBackdropClick(e) {
+            if (e.target.id === 'item-modal') closeModal();
+        }
+
         function saveForm(e) {
             e.preventDefault();
             const id = document.getElementById('field-id').value;
+            const existing = id ? contracts.find(c => c.id === id) : null;
+
             const entry = {
-                id: id || 'c_' + Date.now(),
+                id: id || ('c_' + Date.now()),
                 name: document.getElementById('field-name').value.trim(),
                 amount: document.getElementById('field-amount').value,
+                cycle: document.getElementById('field-cycle').value,
                 day: document.getElementById('field-day').value,
                 method: document.getElementById('field-method').value,
                 category: document.getElementById('field-category').value,
                 startDate: document.getElementById('field-start-date').value,
                 endDate: document.getElementById('field-end-date').value,
-                memo: document.getElementById('field-memo').value.trim()
+                url: document.getElementById('field-url').value.trim(),
+                memo: document.getElementById('field-memo').value.trim(),
+                status: existing ? existing.status : 'active'
             };
 
             if (id) {
@@ -454,7 +1459,17 @@
             } else {
                 contracts.push(entry);
             }
-            saveData();
+            saveContracts();
+            closeModal();
+            renderList();
+        }
+
+        function toggleArchiveCurrent() {
+            const id = document.getElementById('field-id').value;
+            const idx = contracts.findIndex(c => c.id === id);
+            if (idx === -1) return;
+            contracts[idx].status = contracts[idx].status === 'archived' ? 'active' : 'archived';
+            saveContracts();
             closeModal();
             renderList();
         }
@@ -462,18 +1477,64 @@
         function deleteCurrentItem() {
             const id = document.getElementById('field-id').value;
             if (!id) return;
+            if (!confirm('この契約データを完全に削除しますか？')) return;
             contracts = contracts.filter(c => c.id !== id);
-            saveData();
+            saveContracts();
             closeModal();
             renderList();
         }
 
+        function renderSettingsTags() {
+            document.getElementById('methods-tags').innerHTML = customMethods.map((m, idx) => `
+                <span class="tag-item">
+                    ${esc(m)}
+                    ${customMethods.length > 1 ? `<button type="button" class="tag-del" onclick="removeCustomOption('method', ${idx})">✕</button>` : ''}
+                </span>
+            `).join('');
+
+            document.getElementById('categories-tags').innerHTML = customCategories.map((c, idx) => `
+                <span class="tag-item">
+                    ${esc(c)}
+                    ${customCategories.length > 1 ? `<button type="button" class="tag-del" onclick="removeCustomOption('category', ${idx})">✕</button>` : ''}
+                </span>
+            `).join('');
+        }
+
+        function addCustomOption(type) {
+            const inputId = type === 'method' ? 'new-method-input' : 'new-category-input';
+            const input = document.getElementById(inputId);
+            const val = input.value.trim();
+            if (!val) return;
+            const list = type === 'method' ? customMethods : customCategories;
+            if (!list.includes(val)) {
+                list.push(val);
+                saveOptions();
+                renderSettingsTags();
+            }
+            input.value = '';
+        }
+
+        function removeCustomOption(type, idx) {
+            const list = type === 'method' ? customMethods : customCategories;
+            if (list.length <= 1) return;
+            list.splice(idx, 1);
+            saveOptions();
+            renderSettingsTags();
+        }
+
         function exportJSON() {
-            const blob = new Blob([JSON.stringify(contracts, null, 2)], { type: 'application/json' });
+            const payload = {
+                app: 'SubscNote',
+                exportedAt: new Date().toISOString(),
+                contracts,
+                methods: customMethods,
+                categories: customCategories
+            };
+            const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url;
-            a.download = 'contracts_backup.json';
+            a.download = 'subscnote_backup.json';
             document.body.appendChild(a);
             a.click();
             document.body.removeChild(a);
@@ -488,31 +1549,46 @@
                 try {
                     const data = JSON.parse(ev.target.result);
                     if (Array.isArray(data)) {
-                        contracts = data;
-                        saveData();
-                        renderList();
-                        switchTab('list');
-                        alert('復元しました');
+                        contracts = data.map(normalizeItem);
+                    } else if (data && Array.isArray(data.contracts)) {
+                        contracts = data.contracts.map(normalizeItem);
+                        if (Array.isArray(data.methods) && data.methods.length) customMethods = data.methods;
+                        if (Array.isArray(data.categories) && data.categories.length) customCategories = data.categories;
+                        saveOptions();
+                    } else {
+                        throw new Error('Invalid format');
                     }
+                    saveContracts();
+                    renderList();
+                    switchView('list');
+                    alert('データを復元しました');
                 } catch (err) {
-                    alert('読み込みに失敗しました');
+                    alert('バックアップファイルの読み込みに失敗しました');
                 }
             };
             reader.readAsText(file);
+            e.target.value = '';
         }
 
         function clearAllData() {
             if (confirm('すべての契約データを削除して空にしますか？')) {
                 contracts = [];
-                saveData();
+                saveContracts();
                 renderList();
-                switchTab('list');
+                switchView('list');
             }
+        }
+
+        // Service Worker 登録（完全オフライン起動対応）
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js').catch(() => {});
+            });
         }
 
         window.addEventListener('DOMContentLoaded', () => {
             initDaySelect();
-            loadData();
+            loadAll();
             renderList();
         });
     </script>

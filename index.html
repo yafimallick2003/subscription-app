@@ -84,6 +84,10 @@
             transition: background-color 0.2s ease, color 0.2s ease;
         }
 
+        .num {
+            font-variant-numeric: tabular-nums;
+        }
+
         .app-shell {
             max-width: 480px;
             margin: 0 auto;
@@ -186,6 +190,7 @@
             justify-content: center;
             cursor: pointer;
             font-size: 14px;
+            position: relative;
             transition: background 0.15s, transform 0.1s;
         }
 
@@ -198,7 +203,18 @@
             color: var(--brand);
         }
 
-        /* サマリーバー（タップ切替対応） */
+        .backup-dot {
+            position: absolute;
+            top: 2px;
+            right: 2px;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #f59f00;
+            border: 1.5px solid var(--brand);
+        }
+
+        /* サマリーバー */
         .summary-bar {
             margin-top: 12px;
             background: rgba(255, 255, 255, 0.11);
@@ -318,7 +334,7 @@
             color: #ffffff;
         }
 
-        /* 構成比バー（内訳ゲージ） */
+        /* 構成比バー */
         .breakdown-card {
             background: var(--surface);
             border: 1px solid var(--border);
@@ -546,7 +562,7 @@
             margin-top: 2px;
         }
 
-        /* リスト・カード（左端カラーアクセント付き） */
+        /* リスト・カード */
         .list-area {
             display: flex;
             flex-direction: column;
@@ -591,6 +607,7 @@
             padding: 13px 14px;
             box-shadow: var(--shadow-card);
             cursor: pointer;
+            position: relative;
             transition: transform 0.1s, background 0.12s;
         }
 
@@ -607,7 +624,7 @@
             display: flex;
             justify-content: space-between;
             align-items: flex-start;
-            gap: 10px;
+            gap: 8px;
         }
 
         .card-left {
@@ -666,9 +683,15 @@
             margin: 5px 0 0;
         }
 
+        .card-right-wrap {
+            display: flex;
+            align-items: flex-start;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+
         .card-right {
             text-align: right;
-            flex-shrink: 0;
         }
 
         .card-amount {
@@ -683,6 +706,29 @@
             font-weight: 700;
             color: var(--accent);
             margin-top: 2px;
+        }
+
+        /* カードクイックメニューボタン */
+        .card-more-btn {
+            width: 26px;
+            height: 26px;
+            border-radius: 8px;
+            border: none;
+            background: transparent;
+            color: var(--text-muted);
+            font-size: 15px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            margin-top: -2px;
+            margin-right: -4px;
+        }
+
+        .card-more-btn:active {
+            background: var(--pill-bg);
+            color: var(--text);
         }
 
         .card-footer {
@@ -741,7 +787,7 @@
             line-height: 1.6;
         }
 
-        /* 左下フローティング追加ボタン（右下のNetlifyバッジと重ならない配置） */
+        /* 左下フローティング追加ボタン */
         .fab-wrap {
             position: fixed;
             bottom: calc(18px + env(safe-area-inset-bottom));
@@ -824,6 +870,25 @@
             line-height: 1.5;
         }
 
+        .backup-status-box {
+            background: var(--surface-soft);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 10px 12px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            font-size: 12px;
+        }
+
+        .backup-status-warn {
+            background: var(--warn-bg);
+            border-color: transparent;
+            color: var(--warn);
+        }
+
         .tag-list {
             display: flex;
             flex-wrap: wrap;
@@ -875,6 +940,7 @@
             display: inline-flex;
             align-items: center;
             justify-content: center;
+            gap: 6px;
         }
 
         .btn-primary {
@@ -916,7 +982,7 @@
             gap: 8px;
         }
 
-        /* モーダル */
+        /* モーダル共通 & アクションシート */
         .modal-backdrop {
             position: fixed;
             inset: 0;
@@ -969,7 +1035,7 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            margin-bottom: 14px;
+            margin-bottom: 12px;
         }
 
         .modal-header h2 {
@@ -988,6 +1054,86 @@
             font-size: 14px;
             font-weight: 800;
             cursor: pointer;
+        }
+
+        /* プリセット入力チップ */
+        .preset-section {
+            margin-bottom: 12px;
+        }
+
+        .preset-label {
+            font-size: 10px;
+            font-weight: 700;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+        }
+
+        .preset-row {
+            display: flex;
+            gap: 6px;
+            overflow-x: auto;
+            padding-bottom: 4px;
+            scrollbar-width: none;
+        }
+
+        .preset-row::-webkit-scrollbar {
+            display: none;
+        }
+
+        .preset-chip {
+            border: 1px solid var(--border);
+            background: var(--surface-soft);
+            color: var(--text);
+            font-size: 11px;
+            font-weight: 700;
+            padding: 5px 10px;
+            border-radius: 999px;
+            white-space: nowrap;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .preset-chip:active {
+            background: var(--accent-soft);
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        /* 金額クイック加算 & リアルタイム月換算プレビュー */
+        .amount-helpers {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-top: 6px;
+            flex-wrap: wrap;
+        }
+
+        .quick-add-row {
+            display: flex;
+            gap: 5px;
+        }
+
+        .quick-add-btn {
+            border: 1px solid var(--border);
+            background: var(--surface-soft);
+            color: var(--text-sub);
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 8px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .quick-add-btn:active {
+            background: var(--accent-soft);
+            color: var(--accent);
+        }
+
+        .amount-preview {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--accent);
         }
 
         .form-grid {
@@ -1038,6 +1184,40 @@
             display: flex;
             gap: 8px;
         }
+
+        /* クイックアクションメニュー */
+        .action-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .action-item {
+            width: 100%;
+            border: 1px solid var(--border);
+            background: var(--surface-soft);
+            color: var(--text);
+            border-radius: 14px;
+            padding: 13px 16px;
+            font-size: 14px;
+            font-weight: 700;
+            text-align: left;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .action-item:active {
+            background: var(--pill-bg);
+        }
+
+        .action-item.danger {
+            color: var(--danger);
+            background: var(--danger-bg);
+            border-color: transparent;
+        }
     </style>
 </head>
 <body>
@@ -1051,13 +1231,14 @@
                     </div>
                     <div style="min-width:0;">
                         <h1 class="brand-title">SubscNote</h1>
-                        <p class="brand-sub">契約中: <span id="header-count">0</span>件</p>
+                        <p class="brand-sub">契約中: <span id="header-count" class="num">0</span>件</p>
                     </div>
                 </button>
 
                 <div class="header-actions">
                     <button type="button" id="btn-theme" class="icon-btn" onclick="cycleTheme()" title="外観モード切替" aria-label="外観モード切替">🌓</button>
                     <button type="button" id="btn-settings" class="icon-btn" onclick="toggleSettings()" title="設定・バックアップ" aria-label="設定">
+                        <span id="backup-dot" class="backup-dot hidden"></span>
                         <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
                             <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
@@ -1066,18 +1247,18 @@
                 </div>
             </div>
 
-            <!-- サマリーバー（タップで「月換算」⇔「今月の実引き落とし」切替） -->
+            <!-- サマリーバー -->
             <div class="summary-bar" onclick="toggleSummaryMode()" role="button" tabindex="0">
                 <div class="summary-col">
                     <div class="summary-label">
                         <span id="summary-main-label">月あたりの固定費（換算）</span>
                         <span class="switch-hint">切替 ⇄</span>
                     </div>
-                    <div class="summary-value" id="summary-main-val">¥0</div>
+                    <div class="summary-value num" id="summary-main-val">¥0</div>
                 </div>
                 <div class="summary-col summary-right">
                     <div class="summary-label" id="summary-sub-label">年間見込み</div>
-                    <div class="summary-sub-val" id="summary-sub-val">¥0 / 年</div>
+                    <div class="summary-sub-val num" id="summary-sub-val">¥0 / 年</div>
                 </div>
             </div>
         </header>
@@ -1088,10 +1269,10 @@
                 <!-- 契約中 / 解約済み -->
                 <div class="status-tabs">
                     <button type="button" id="status-active" class="status-tab active" onclick="setStatusFilter('active')">
-                        契約中 <span class="status-badge" id="badge-active">0</span>
+                        契約中 <span class="status-badge num" id="badge-active">0</span>
                     </button>
                     <button type="button" id="status-archived" class="status-tab" onclick="setStatusFilter('archived')">
-                        解約済み <span class="status-badge" id="badge-archived">0</span>
+                        解約済み <span class="status-badge num" id="badge-archived">0</span>
                     </button>
                 </div>
 
@@ -1099,15 +1280,15 @@
                 <div id="savings-banner" class="savings-banner hidden">
                     <div>
                         <div class="savings-title">解約による節約効果（月換算）</div>
-                        <div class="savings-val" id="savings-monthly">¥0 / 月</div>
+                        <div class="savings-val num" id="savings-monthly">¥0 / 月</div>
                     </div>
                     <div style="text-align:right;">
                         <div class="savings-title">年間節約</div>
-                        <div style="font-size:13px;font-weight:800;margin-top:2px;" id="savings-yearly">¥0 / 年</div>
+                        <div style="font-size:13px;font-weight:800;margin-top:2px;" class="num" id="savings-yearly">¥0 / 年</div>
                     </div>
                 </div>
 
-                <!-- 構成比バー（内訳ゲージ） -->
+                <!-- 構成比バー -->
                 <div id="breakdown-card" class="breakdown-card hidden">
                     <div class="breakdown-head">
                         <span class="breakdown-title" id="breakdown-title">カテゴリ別の内訳（月換算）</span>
@@ -1189,7 +1370,11 @@
                 <!-- バックアップ・復元 -->
                 <div class="panel">
                     <h3>データのバックアップ・復元</h3>
-                    <p>契約データとカスタム設定をJSONファイルで保存・復元できます。機種変更時にも便利です。</p>
+                    <p>データは端末内に保存されます。定期的なJSON保存をおすすめします。</p>
+                    <div id="backup-status-box" class="backup-status-box">
+                        <span style="font-weight:700;">前回のバックアップ</span>
+                        <span id="last-backup-label" class="num" style="font-weight:800;">未保存</span>
+                    </div>
                     <div class="btn-stack">
                         <button type="button" class="btn btn-primary" onclick="exportJSON()">バックアップを保存（JSON）</button>
                         <button type="button" class="btn btn-outline" onclick="document.getElementById('import-file').click()">バックアップから復元</button>
@@ -1222,6 +1407,12 @@
                 <button type="button" class="close-btn" onclick="closeModal()">✕</button>
             </div>
 
+            <!-- よく使うサービス候補チップ（新規追加時に表示） -->
+            <div id="preset-section" class="preset-section">
+                <div class="preset-label">定番サービスからワンタップ入力</div>
+                <div class="preset-row" id="preset-row"></div>
+            </div>
+
             <form id="contract-form" class="form-grid" onsubmit="saveForm(event)">
                 <input type="hidden" id="field-id">
 
@@ -1233,16 +1424,27 @@
                 <div class="form-row-2">
                     <div>
                         <label class="field-label" for="field-amount">金額（円）</label>
-                        <input type="number" id="field-amount" class="input" min="0" inputmode="numeric" placeholder="980">
+                        <input type="number" id="field-amount" class="input num" min="0" inputmode="numeric" placeholder="980" oninput="updateAmountPreview()">
                     </div>
                     <div>
                         <label class="field-label" for="field-cycle">支払いサイクル</label>
-                        <select id="field-cycle" class="select">
+                        <select id="field-cycle" class="select" onchange="handleCycleChange()">
                             <option value="monthly">月額（毎月）</option>
-                            <option value="yearly">年額（÷12で月換算）</option>
-                            <option value="bimonthly">隔月（÷2で月換算）</option>
+                            <option value="bimonthly">隔月（2ヶ月毎）</option>
+                            <option value="quarterly">3ヶ月毎（四半期）</option>
+                            <option value="yearly">年額（12ヶ月毎）</option>
                         </select>
                     </div>
+                </div>
+
+                <!-- クイック金額加算 & リアルタイム月換算プレビュー -->
+                <div class="amount-helpers">
+                    <div class="quick-add-row">
+                        <button type="button" class="quick-add-btn num" onclick="addAmount(100)">+100</button>
+                        <button type="button" class="quick-add-btn num" onclick="addAmount(500)">+500</button>
+                        <button type="button" class="quick-add-btn num" onclick="addAmount(1000)">+1000</button>
+                    </div>
+                    <div id="amount-preview" class="amount-preview num"></div>
                 </div>
 
                 <div class="form-row-2">
@@ -1256,9 +1458,29 @@
                     </div>
                 </div>
 
-                <div>
-                    <label class="field-label" for="field-day">支払日・引落日</label>
-                    <select id="field-day" class="select"></select>
+                <div class="form-row-2" id="schedule-row">
+                    <div>
+                        <label class="field-label" for="field-day">支払日・引落日</label>
+                        <select id="field-day" class="select"></select>
+                    </div>
+                    <div id="billing-month-wrap" class="hidden">
+                        <label class="field-label" for="field-billing-month">更新月・基準月</label>
+                        <select id="field-billing-month" class="select">
+                            <option value="">指定なし</option>
+                            <option value="1">1月</option>
+                            <option value="2">2月</option>
+                            <option value="3">3月</option>
+                            <option value="4">4月</option>
+                            <option value="5">5月</option>
+                            <option value="6">6月</option>
+                            <option value="7">7月</option>
+                            <option value="8">8月</option>
+                            <option value="9">9月</option>
+                            <option value="10">10月</option>
+                            <option value="11">11月</option>
+                            <option value="12">12月</option>
+                        </select>
+                    </div>
                 </div>
 
                 <div class="form-row-2">
@@ -1285,11 +1507,23 @@
                 <div class="modal-actions">
                     <button type="submit" class="btn btn-primary">保存する</button>
                     <div id="edit-extra-actions" class="modal-actions-row hidden">
+                        <button type="button" class="btn btn-outline" style="width:auto;padding:12px 14px;" onclick="duplicateCurrentItem()">複製</button>
                         <button type="button" id="btn-archive" class="btn btn-warn-soft" onclick="toggleArchiveCurrent()">解約済みに移動</button>
-                        <button type="button" id="btn-delete" class="btn btn-danger-soft" style="width:auto;padding:12px 18px;" onclick="deleteCurrentItem()">削除</button>
+                        <button type="button" id="btn-delete" class="btn btn-danger-soft" style="width:auto;padding:12px 16px;" onclick="deleteCurrentItem()">削除</button>
                     </div>
                 </div>
             </form>
+        </div>
+    </div>
+
+    <!-- クイックアクションメニュー（カードの「…」から開く） -->
+    <div id="quick-modal" class="modal-backdrop hidden" onclick="handleQuickBackdropClick(event)">
+        <div class="modal-sheet">
+            <div class="modal-header">
+                <h2 id="quick-title">操作を選択</h2>
+                <button type="button" class="close-btn" onclick="closeQuickMenu()">✕</button>
+            </div>
+            <div class="action-list" id="quick-actions"></div>
         </div>
     </div>
 
@@ -1298,16 +1532,17 @@
         const METHODS_KEY = 'subscnote_methods_v1';
         const CATEGORIES_KEY = 'subscnote_categories_v1';
         const THEME_KEY = 'subscnote_theme_v1';
+        const BACKUP_TS_KEY = 'subscnote_last_backup_v1';
 
         const PALETTE = [
-            '#3b5bdb', // インディゴ
-            '#0ca678', // エメラルド
-            '#f59f00', // アンバー
-            '#e8590c', // オレンジ
-            '#ae3ec9', // グレープ
-            '#1098ad', // シアン
-            '#d6336c', // ピンク
-            '#5c940d'  // ライム
+            '#3b5bdb',
+            '#0ca678',
+            '#f59f00',
+            '#e8590c',
+            '#ae3ec9',
+            '#1098ad',
+            '#d6336c',
+            '#5c940d'
         ];
 
         const FIXED_CATEGORY_COLORS = {
@@ -1318,6 +1553,17 @@
             '保険・税金': '#ae3ec9',
             'その他': '#64748b'
         };
+
+        const PRESET_SERVICES = [
+            { name: 'Amazonプライム', amount: 600, cycle: 'monthly', category: 'サブスク', url: 'https://www.amazon.co.jp/gp/primecentral' },
+            { name: 'Spotify', amount: 980, cycle: 'monthly', category: 'サブスク', url: 'https://www.spotify.com/jp/account/' },
+            { name: 'YouTube Premium', amount: 1280, cycle: 'monthly', category: 'サブスク', url: 'https://www.youtube.com/paid_memberships' },
+            { name: 'Netflix', amount: 1590, cycle: 'monthly', category: 'サブスク', url: 'https://www.netflix.com/account' },
+            { name: 'iCloud+', amount: 400, cycle: 'monthly', category: 'サブスク', url: '' },
+            { name: 'Wi-Fi', amount: '', cycle: 'monthly', category: '通信費', url: '' },
+            { name: '家賃', amount: '', cycle: 'monthly', category: '住居費', url: '' },
+            { name: '水道代', amount: '', cycle: 'bimonthly', category: '光熱費', url: '' }
+        ];
 
         const DEFAULT_METHODS = [
             'クレカ（10日払い）',
@@ -1346,6 +1592,7 @@
                 amount: 14100,
                 cycle: 'monthly',
                 day: '',
+                billingMonth: '',
                 method: '口座振替',
                 category: '住居費',
                 startDate: '2025-10-01',
@@ -1360,6 +1607,7 @@
                 amount: 2684,
                 cycle: 'monthly',
                 day: '10',
+                billingMonth: '',
                 method: 'クレカ（10日払い）',
                 category: '通信費',
                 startDate: '2025-04-01',
@@ -1374,6 +1622,7 @@
                 amount: 5900,
                 cycle: 'yearly',
                 day: '',
+                billingMonth: '4',
                 method: 'クレカ（10日払い）',
                 category: 'サブスク',
                 startDate: '',
@@ -1393,10 +1642,11 @@
         let sortMode = 'default';
         let searchQuery = '';
         let onlyEndingSoon = false;
-        let summaryMode = 'monthly'; // 'monthly' | 'actual'
-        let breakdownAxis = 'category'; // 'category' | 'method'
+        let summaryMode = 'monthly';
+        let breakdownAxis = 'category';
         let selectedLegendKey = '';
         let themePref = 'auto';
+        let lastBackupTs = null;
 
         function getCategoryColor(cat) {
             if (FIXED_CATEGORY_COLORS[cat]) return FIXED_CATEGORY_COLORS[cat];
@@ -1448,6 +1698,7 @@
                 amount: item.amount !== undefined && item.amount !== null ? item.amount : '',
                 cycle: item.cycle || 'monthly',
                 day: item.day || '',
+                billingMonth: item.billingMonth || '',
                 method: item.method || 'その他',
                 category: item.category || 'その他',
                 startDate: item.startDate || '',
@@ -1490,6 +1741,11 @@
                 const t = localStorage.getItem(THEME_KEY);
                 if (t === 'light' || t === 'dark' || t === 'auto') themePref = t;
             } catch (e) {}
+
+            try {
+                const ts = localStorage.getItem(BACKUP_TS_KEY);
+                if (ts) lastBackupTs = Number(ts);
+            } catch (e) {}
         }
 
         function saveContracts() {
@@ -1507,6 +1763,37 @@
             } catch (e) {}
         }
 
+        function updateBackupStatusUI() {
+            const dot = document.getElementById('backup-dot');
+            const label = document.getElementById('last-backup-label');
+            const box = document.getElementById('backup-status-box');
+            if (!dot || !label || !box) return;
+
+            if (!lastBackupTs) {
+                label.textContent = '未保存（バックアップ推奨）';
+                box.classList.add('backup-status-warn');
+                dot.classList.toggle('hidden', contracts.length === 0);
+                return;
+            }
+
+            const diffDays = Math.floor((Date.now() - lastBackupTs) / (1000 * 60 * 60 * 24));
+            const d = new Date(lastBackupTs);
+            const dateStr = `${d.getFullYear()}/${d.getMonth() + 1}/${d.getDate()}`;
+            if (diffDays === 0) {
+                label.textContent = `今日（${dateStr}）`;
+                box.classList.remove('backup-status-warn');
+                dot.classList.add('hidden');
+            } else if (diffDays >= 30) {
+                label.textContent = `${diffDays}日前（${dateStr}）`;
+                box.classList.add('backup-status-warn');
+                dot.classList.remove('hidden');
+            } else {
+                label.textContent = `${diffDays}日前（${dateStr}）`;
+                box.classList.remove('backup-status-warn');
+                dot.classList.add('hidden');
+            }
+        }
+
         function esc(str) {
             return String(str || '')
                 .replace(/&/g, '&amp;')
@@ -1516,32 +1803,44 @@
                 .replace(/'/g, '&#39;');
         }
 
+        function getCycleDivisor(cycle) {
+            if (cycle === 'yearly') return 12;
+            if (cycle === 'quarterly') return 3;
+            if (cycle === 'bimonthly') return 2;
+            return 1;
+        }
+
         function getMonthlyAmount(item) {
             const val = Number(item.amount);
             if (item.amount === '' || item.amount === null || isNaN(val) || val <= 0) return 0;
-            if (item.cycle === 'yearly') return val / 12;
-            if (item.cycle === 'bimonthly') return val / 2;
-            return val;
+            return val / getCycleDivisor(item.cycle);
         }
 
         function calcMonthlyTotal(list) {
             return Math.round(list.reduce((sum, item) => sum + getMonthlyAmount(item), 0));
         }
 
+        function getAnchorMonth(item) {
+            if (item.billingMonth) return Number(item.billingMonth);
+            if (item.startDate) {
+                const m = Number(item.startDate.split('-')[1]);
+                if (m >= 1 && m <= 12) return m;
+            }
+            return null;
+        }
+
         function isChargedThisMonth(item, currentMonth) {
             const val = Number(item.amount);
             if (item.amount === '' || item.amount === null || isNaN(val) || val <= 0) return false;
             if (item.cycle === 'monthly') return true;
-            if (item.cycle === 'yearly') {
-                if (!item.startDate) return false;
-                const m = Number(item.startDate.split('-')[1]);
-                return m === currentMonth;
-            }
-            if (item.cycle === 'bimonthly') {
-                if (!item.startDate) return true;
-                const startM = Number(item.startDate.split('-')[1]);
-                return Math.abs(currentMonth - startM) % 2 === 0;
-            }
+
+            const anchor = getAnchorMonth(item);
+            if (!anchor) return false;
+
+            const diff = (currentMonth - anchor + 12) % 12;
+            if (item.cycle === 'yearly') return diff === 0;
+            if (item.cycle === 'quarterly') return diff % 3 === 0;
+            if (item.cycle === 'bimonthly') return diff % 2 === 0;
             return true;
         }
 
@@ -1593,6 +1892,7 @@
 
         function cycleLabel(cycle) {
             if (cycle === 'yearly') return '年額';
+            if (cycle === 'quarterly') return '3ヶ月毎';
             if (cycle === 'bimonthly') return '隔月';
             return '月額';
         }
@@ -1603,7 +1903,10 @@
             document.getElementById('view-settings').classList.toggle('hidden', view !== 'settings');
             document.getElementById('btn-settings').classList.toggle('active', view === 'settings');
             document.getElementById('fab-wrap').classList.toggle('hidden', view !== 'list');
-            if (view === 'settings') renderSettingsTags();
+            if (view === 'settings') {
+                renderSettingsTags();
+                updateBackupStatusUI();
+            }
         }
 
         function toggleSettings() {
@@ -1667,9 +1970,11 @@
             return d >= today ? (d - today) : (31 - today + d);
         }
 
-        function getDueBadge(dayStr, status) {
-            if (!dayStr || status === 'archived') return '';
-            const diff = getDaysUntilPayment(dayStr);
+        function getDueBadge(item) {
+            if (!item.day || item.status === 'archived') return '';
+            const currentMonth = new Date().getMonth() + 1;
+            if (!isChargedThisMonth(item, currentMonth)) return '';
+            const diff = getDaysUntilPayment(item.day);
             if (diff === 0) return `<span class="pill pill-due">⚡ 本日引き落とし</span>`;
             if (diff === 1) return `<span class="pill pill-due">⚡ 明日引き落とし</span>`;
             if (diff <= 3) return `<span class="pill pill-due">⚡ あと${diff}日で引落</span>`;
@@ -1715,6 +2020,21 @@
             return 'https://' + trimmed;
         }
 
+        function getScheduleSummary(item) {
+            const anchor = getAnchorMonth(item);
+            const parts = [item.method];
+
+            if (item.cycle === 'yearly' && anchor) {
+                parts.push(item.day ? `毎年${anchor}月${esc(item.day)}日` : `毎年${anchor}月更新`);
+            } else if ((item.cycle === 'quarterly' || item.cycle === 'bimonthly') && anchor) {
+                const label = item.cycle === 'quarterly' ? '3ヶ月毎' : '隔月';
+                parts.push(item.day ? `${anchor}月基準・${esc(item.day)}日` : `${label}（${anchor}月基準）`);
+            } else {
+                parts.push(item.day ? `毎月${esc(item.day)}日` : '日付なし');
+            }
+            return parts.join(' ・ ');
+        }
+
         function renderBreakdown(activeList) {
             const card = document.getElementById('breakdown-card');
             if (statusFilter !== 'active' || activeList.length === 0) {
@@ -1757,7 +2077,7 @@
                 return `
                     <button type="button" class="legend-chip ${isSelected ? 'active' : ''}" onclick="toggleLegendFilter('${esc(label)}')">
                         <span class="legend-dot" style="background:${color};"></span>
-                        ${esc(label)} ${pct}%
+                        ${esc(label)} <span class="num">${pct}%</span>
                     </button>
                 `;
             }).join('');
@@ -1770,13 +2090,9 @@
             const hasAmount = item.amount !== '' && item.amount !== null && !isNaN(Number(item.amount));
             const rawAmountText = hasAmount ? '¥' + Number(item.amount).toLocaleString('ja-JP') : '変動';
             const monthlyVal = Math.round(getMonthlyAmount(item));
-            const isNonMonthly = item.cycle === 'yearly' || item.cycle === 'bimonthly';
+            const isNonMonthly = item.cycle && item.cycle !== 'monthly';
 
-            const dayText = item.day
-                ? (item.cycle === 'yearly' ? `支払日: ${esc(item.day)}日` : `毎月${esc(item.day)}日`)
-                : '日付なし';
-
-            const dueBadge = getDueBadge(item.day, item.status);
+            const dueBadge = getDueBadge(item);
             const endBadge = getEndBadge(item.endDate, item.status);
             const cyclePill = isNonMonthly ? `<span class="pill pill-cycle">${cycleLabel(item.cycle)}</span>` : '';
             const linkHref = safeUrl(item.url);
@@ -1785,8 +2101,8 @@
             const hasFooter = item.startDate || item.endDate || linkHref;
             let footerHtml = '';
             if (hasFooter) {
-                const s = item.startDate ? `<span>開始: ${esc(item.startDate)}</span>` : '';
-                const e = item.endDate ? `<span class="card-end-date">解約予定: ${esc(item.endDate)}</span>` : '';
+                const s = item.startDate ? `<span>開始: <span class="num">${esc(item.startDate)}</span></span>` : '';
+                const e = item.endDate ? `<span class="card-end-date">解約予定: <span class="num">${esc(item.endDate)}</span></span>` : '';
                 const linkBtn = linkHref
                     ? `<a href="${esc(linkHref)}" target="_blank" rel="noopener noreferrer" class="link-chip" onclick="event.stopPropagation()">🔗 管理ページ</a>`
                     : '';
@@ -1809,11 +2125,14 @@
                                 ${dueBadge}
                                 ${endBadge}
                             </div>
-                            <p class="card-meta">${esc(item.method)} ・ ${dayText}</p>
+                            <p class="card-meta">${getScheduleSummary(item)}</p>
                         </div>
-                        <div class="card-right">
-                            <div class="card-amount">${rawAmountText}</div>
-                            ${isNonMonthly && hasAmount ? `<div class="card-monthly-sub">月換算 ¥${monthlyVal.toLocaleString('ja-JP')}</div>` : ''}
+                        <div class="card-right-wrap">
+                            <div class="card-right">
+                                <div class="card-amount num">${rawAmountText}</div>
+                                ${isNonMonthly && hasAmount ? `<div class="card-monthly-sub num">月換算 ¥${monthlyVal.toLocaleString('ja-JP')}</div>` : ''}
+                            </div>
+                            <button type="button" class="card-more-btn" aria-label="クイック操作" onclick="openQuickMenu(event, '${esc(item.id)}')">⋯</button>
                         </div>
                     </div>
                     ${footerHtml}
@@ -1827,6 +2146,7 @@
             const archivedList = contracts.filter(c => c.status === 'archived');
 
             renderSummary();
+            updateBackupStatusUI();
             document.getElementById('badge-active').textContent = activeList.length;
             document.getElementById('badge-archived').textContent = archivedList.length;
 
@@ -1867,7 +2187,7 @@
                 const msg = isFiltered
                     ? '条件に一致する契約が見つかりませんでした。<br>検索や絞り込みを解除してご確認ください。'
                     : (statusFilter === 'archived'
-                        ? '解約済みの契約はまだありません。<br>契約の編集画面から「解約済みに移動」できます。'
+                        ? '解約済みの契約はまだありません。<br>カードの「⋯」または編集画面から移動できます。'
                         : '契約が登録されていません。<br>左下の「＋ 契約を追加」から登録できます。');
                 container.innerHTML = `<div class="empty-state">${msg}</div>`;
                 return;
@@ -1895,12 +2215,58 @@
                     <div class="group-block">
                         <div class="group-header">
                             <h2 class="group-title">${dotHtml}${esc(groupName)}</h2>
-                            <span class="group-sub">${list.length}件 ・ 月換算 ¥${subMonthly.toLocaleString('ja-JP')}</span>
+                            <span class="group-sub num">${list.length}件 ・ 月換算 ¥${subMonthly.toLocaleString('ja-JP')}</span>
                         </div>
                         ${list.map(renderCard).join('')}
                     </div>
                 `;
             }).join('');
+        }
+
+        function initPresetChips() {
+            const row = document.getElementById('preset-row');
+            row.innerHTML = PRESET_SERVICES.map((p, idx) => `
+                <button type="button" class="preset-chip" onclick="applyPreset(${idx})">${esc(p.name)}</button>
+            `).join('');
+        }
+
+        function applyPreset(idx) {
+            const p = PRESET_SERVICES[idx];
+            if (!p) return;
+            document.getElementById('field-name').value = p.name;
+            if (p.amount !== '') document.getElementById('field-amount').value = p.amount;
+            document.getElementById('field-cycle').value = p.cycle || 'monthly';
+            if (customCategories.includes(p.category)) {
+                document.getElementById('field-category').value = p.category;
+            }
+            if (p.url) document.getElementById('field-url').value = p.url;
+            handleCycleChange();
+        }
+
+        function addAmount(delta) {
+            const input = document.getElementById('field-amount');
+            const current = Number(input.value) || 0;
+            input.value = current + delta;
+            updateAmountPreview();
+        }
+
+        function updateAmountPreview() {
+            const val = Number(document.getElementById('field-amount').value);
+            const cycle = document.getElementById('field-cycle').value;
+            const preview = document.getElementById('amount-preview');
+            if (!val || val <= 0 || cycle === 'monthly') {
+                preview.textContent = '';
+                return;
+            }
+            const monthly = Math.round(val / getCycleDivisor(cycle));
+            preview.textContent = `月あたり約 ¥${monthly.toLocaleString('ja-JP')}`;
+        }
+
+        function handleCycleChange() {
+            const cycle = document.getElementById('field-cycle').value;
+            const monthWrap = document.getElementById('billing-month-wrap');
+            monthWrap.classList.toggle('hidden', cycle === 'monthly');
+            updateAmountPreview();
         }
 
         function populateSelects(currentMethod = '', currentCategory = '') {
@@ -1928,6 +2294,7 @@
             const modal = document.getElementById('item-modal');
             const extraActions = document.getElementById('edit-extra-actions');
             const archiveBtn = document.getElementById('btn-archive');
+            const presetSec = document.getElementById('preset-section');
 
             if (id) {
                 const item = contracts.find(c => c.id === id);
@@ -1939,6 +2306,7 @@
                 document.getElementById('field-amount').value = item.amount;
                 document.getElementById('field-cycle').value = item.cycle || 'monthly';
                 document.getElementById('field-day').value = item.day || '';
+                document.getElementById('field-billing-month').value = item.billingMonth || '';
                 document.getElementById('field-method').value = item.method || customMethods[0];
                 document.getElementById('field-category').value = item.category || customCategories[0];
                 document.getElementById('field-start-date').value = item.startDate || '';
@@ -1947,6 +2315,7 @@
                 document.getElementById('field-memo').value = item.memo || '';
                 archiveBtn.textContent = item.status === 'archived' ? '契約中に戻す' : '解約済みに移動';
                 extraActions.classList.remove('hidden');
+                presetSec.classList.add('hidden');
             } else {
                 populateSelects();
                 document.getElementById('modal-title').textContent = '契約を追加';
@@ -1955,6 +2324,7 @@
                 document.getElementById('field-amount').value = '';
                 document.getElementById('field-cycle').value = 'monthly';
                 document.getElementById('field-day').value = '';
+                document.getElementById('field-billing-month').value = '';
                 document.getElementById('field-method').value = customMethods[0] || 'その他';
                 document.getElementById('field-category').value = customCategories[0] || 'サブスク';
                 document.getElementById('field-start-date').value = '';
@@ -1962,7 +2332,9 @@
                 document.getElementById('field-url').value = '';
                 document.getElementById('field-memo').value = '';
                 extraActions.classList.add('hidden');
+                presetSec.classList.remove('hidden');
             }
+            handleCycleChange();
             modal.classList.remove('hidden');
         }
 
@@ -1978,13 +2350,15 @@
             e.preventDefault();
             const id = document.getElementById('field-id').value;
             const existing = id ? contracts.find(c => c.id === id) : null;
+            const cycle = document.getElementById('field-cycle').value;
 
             const entry = {
                 id: id || ('c_' + Date.now()),
                 name: document.getElementById('field-name').value.trim(),
                 amount: document.getElementById('field-amount').value,
-                cycle: document.getElementById('field-cycle').value,
+                cycle,
                 day: document.getElementById('field-day').value,
+                billingMonth: cycle === 'monthly' ? '' : document.getElementById('field-billing-month').value,
                 method: document.getElementById('field-method').value,
                 category: document.getElementById('field-category').value,
                 startDate: document.getElementById('field-start-date').value,
@@ -2000,6 +2374,22 @@
             } else {
                 contracts.push(entry);
             }
+            saveContracts();
+            closeModal();
+            renderList();
+        }
+
+        function duplicateCurrentItem() {
+            const id = document.getElementById('field-id').value;
+            const item = contracts.find(c => c.id === id);
+            if (!item) return;
+            const copy = {
+                ...item,
+                id: 'c_' + Date.now(),
+                name: item.name + '（コピー）',
+                status: 'active'
+            };
+            contracts.push(copy);
             saveContracts();
             closeModal();
             renderList();
@@ -2022,6 +2412,65 @@
             contracts = contracts.filter(c => c.id !== id);
             saveContracts();
             closeModal();
+            renderList();
+        }
+
+        /* クイックアクションメニュー */
+        function openQuickMenu(e, id) {
+            e.stopPropagation();
+            const item = contracts.find(c => c.id === id);
+            if (!item) return;
+
+            document.getElementById('quick-title').textContent = item.name;
+            const linkHref = safeUrl(item.url);
+            const archiveText = item.status === 'archived' ? '↩️ 契約中に戻す' : '📦 解約済みに移動';
+
+            document.getElementById('quick-actions').innerHTML = `
+                <button type="button" class="action-item" onclick="closeQuickMenu(); openModal('${esc(id)}')">✏️ 内容を編集する</button>
+                ${linkHref ? `<a href="${esc(linkHref)}" target="_blank" rel="noopener noreferrer" class="action-item" onclick="closeQuickMenu()">🔗 管理・解約ページを開く</a>` : ''}
+                <button type="button" class="action-item" onclick="quickDuplicate('${esc(id)}')">📋 複製して新規作成</button>
+                <button type="button" class="action-item" onclick="quickToggleArchive('${esc(id)}')">${archiveText}</button>
+                <button type="button" class="action-item danger" onclick="quickDelete('${esc(id)}')">🗑️ 完全に削除する</button>
+            `;
+            document.getElementById('quick-modal').classList.remove('hidden');
+        }
+
+        function closeQuickMenu() {
+            document.getElementById('quick-modal').classList.add('hidden');
+        }
+
+        function handleQuickBackdropClick(e) {
+            if (e.target.id === 'quick-modal') closeQuickMenu();
+        }
+
+        function quickDuplicate(id) {
+            const item = contracts.find(c => c.id === id);
+            if (!item) return;
+            contracts.push({
+                ...item,
+                id: 'c_' + Date.now(),
+                name: item.name + '（コピー）',
+                status: 'active'
+            });
+            saveContracts();
+            closeQuickMenu();
+            renderList();
+        }
+
+        function quickToggleArchive(id) {
+            const idx = contracts.findIndex(c => c.id === id);
+            if (idx === -1) return;
+            contracts[idx].status = contracts[idx].status === 'archived' ? 'active' : 'archived';
+            saveContracts();
+            closeQuickMenu();
+            renderList();
+        }
+
+        function quickDelete(id) {
+            if (!confirm('この契約データを完全に削除しますか？')) return;
+            contracts = contracts.filter(c => c.id !== id);
+            saveContracts();
+            closeQuickMenu();
             renderList();
         }
 
@@ -2065,9 +2514,10 @@
         }
 
         function exportJSON() {
+            const now = Date.now();
             const payload = {
                 app: 'SubscNote',
-                exportedAt: new Date().toISOString(),
+                exportedAt: new Date(now).toISOString(),
                 contracts,
                 methods: customMethods,
                 categories: customCategories
@@ -2081,6 +2531,10 @@
             a.click();
             document.body.removeChild(a);
             URL.revokeObjectURL(url);
+
+            lastBackupTs = now;
+            try { localStorage.setItem(BACKUP_TS_KEY, String(now)); } catch (e) {}
+            updateBackupStatusUI();
         }
 
         function importJSON(e) {
@@ -2138,6 +2592,7 @@
 
         window.addEventListener('DOMContentLoaded', () => {
             initDaySelect();
+            initPresetChips();
             loadAll();
             applyTheme();
             renderList();

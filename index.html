@@ -84,6 +84,22 @@
             transition: background-color 0.2s ease, color 0.2s ease;
         }
 
+
+        .privacy-mask .num,
+        .privacy-mask .card-amount,
+        .privacy-mask .card-monthly-sub,
+        .privacy-mask .summary-value,
+        .privacy-mask .summary-sub-val,
+        .privacy-mask .cal-item-amount,
+        .privacy-mask .cal-day-sub,
+        .privacy-mask #cal-month-total,
+        .privacy-mask .savings-val,
+        .privacy-mask #savings-yearly,
+        .privacy-mask .group-sub {
+            filter: blur(6px);
+            user-select: none;
+        }
+
         .num {
             font-variant-numeric: tabular-nums;
         }
@@ -1651,6 +1667,7 @@
                 </button>
 
                 <div class="header-actions">
+                    <button type="button" id="btn-privacy-mask" class="icon-btn" onclick="togglePrivacyMask()" title="金額マスク（覗き見防止）" aria-label="金額マスク">👁️</button>
                     <button type="button" id="btn-theme" class="icon-btn" onclick="cycleTheme()" title="外観モード切替" aria-label="外観モード切替">🌓</button>
                     <button type="button" id="btn-settings" class="icon-btn" onclick="toggleSettings()" title="設定・バックアップ" aria-label="設定">
                         <span id="backup-dot" class="backup-dot hidden"></span>
@@ -1823,6 +1840,17 @@
                     </div>
                 </div>
 
+
+                <!-- プライバシー・ストレージ保護 -->
+                <div class="panel">
+                    <h3>プライバシー・ストレージ保護</h3>
+                    <p>人前での金額隠し（プライバシーマスク）や、ブラウザによる自動データ消去の抑制を設定できます。</p>
+                    <div class="btn-stack">
+                        <button type="button" id="btn-settings-mask" class="btn btn-outline" onclick="togglePrivacyMask()">金額マスク：OFF</button>
+                        <button type="button" id="btn-persist-storage" class="btn btn-outline" onclick="requestPersistentStorage()">端末ストレージの永続化を確認</button>
+                    </div>
+                </div>
+
                 <!-- 規約・アプリ情報 -->
                 <div class="panel">
                     <h3>規約・プライバシー情報</h3>
@@ -1846,7 +1874,7 @@
                     <button type="button" class="btn btn-danger-soft" onclick="clearAllData()">契約データをすべて空にする</button>
                 </div>
 
-                <div class="app-version-note">SubscNote v1.6 • オフライン対応PWA</div>
+                <div class="app-version-note">SubscNote v1.7 • オフライン対応PWA</div>
             </div>
         </main>
 
@@ -2036,6 +2064,7 @@
         const BACKUP_TS_KEY = 'subscnote_last_backup_v1';
         const DIRTY_KEY = 'subscnote_backup_dirty_v1';
         const PREFS_KEY = 'subscnote_ui_prefs_v1';
+        const MASK_KEY = 'subscnote_privacy_mask_v1';
 
         const PALETTE = [
             '#3b5bdb',
@@ -2233,6 +2262,7 @@
         let selectedLegendKey = '';
         let themePref = 'auto';
         let lastBackupTs = null;
+        let privacyMaskEnabled = false;
         let hasUnsavedBackupChanges = false;
         let calYear = new Date().getFullYear();
         let calMonth = new Date().getMonth() + 1;
@@ -2325,19 +2355,37 @@
         }
 
         function normalizeItem(item) {
+            if (!item || typeof item !== 'object') {
+                return {
+                    id: 'c_' + Date.now() + Math.random().toString(36).slice(2, 6),
+                    name: '',
+                    amount: '',
+                    cycle: 'monthly',
+                    day: '',
+                    billingMonth: '',
+                    method: 'その他',
+                    category: 'その他',
+                    startDate: '',
+                    endDate: '',
+                    url: '',
+                    memo: '',
+                    status: 'active'
+                };
+            }
+            const rawId = sanitizeTextField(item.id, 64);
             return {
-                id: item.id || ('c_' + Date.now() + Math.random().toString(36).slice(2, 6)),
-                name: item.name || '',
-                amount: item.amount !== undefined && item.amount !== null ? item.amount : '',
-                cycle: item.cycle || 'monthly',
-                day: item.day || '',
-                billingMonth: item.billingMonth || '',
-                method: item.method || 'その他',
-                category: item.category || 'その他',
-                startDate: item.startDate || '',
-                endDate: item.endDate || '',
-                url: item.url || '',
-                memo: item.memo || '',
+                id: rawId || ('c_' + Date.now() + Math.random().toString(36).slice(2, 6)),
+                name: sanitizeTextField(item.name, 100),
+                amount: sanitizeAmountField(item.amount),
+                cycle: sanitizeCycle(item.cycle),
+                day: sanitizeDayStr(item.day),
+                billingMonth: sanitizeMonthStr(item.billingMonth),
+                method: sanitizeTextField(item.method, 60) || 'その他',
+                category: sanitizeTextField(item.category, 60) || 'その他',
+                startDate: sanitizeDateStr(item.startDate),
+                endDate: sanitizeDateStr(item.endDate),
+                url: safeUrl(item.url),
+                memo: sanitizeTextField(item.memo, 300),
                 status: item.status === 'archived' ? 'archived' : 'active'
             };
         }
@@ -2373,6 +2421,10 @@
             try {
                 const t = localStorage.getItem(THEME_KEY);
                 if (t === 'light' || t === 'dark' || t === 'auto') themePref = t;
+            } catch (e) {}
+
+            try {
+                privacyMaskEnabled = localStorage.getItem(MASK_KEY) === '1';
             } catch (e) {}
 
             try {
@@ -2756,11 +2808,77 @@
             return arr;
         }
 
+        function applyPrivacyMask() {
+            document.body.classList.toggle('privacy-mask', privacyMaskEnabled);
+            const hdrBtn = document.getElementById('btn-privacy-mask');
+            if (hdrBtn) {
+                hdrBtn.classList.toggle('active', privacyMaskEnabled);
+                hdrBtn.textContent = privacyMaskEnabled ? '🙈' : '👁️';
+            }
+            const setBtn = document.getElementById('btn-settings-mask');
+            if (setBtn) {
+                setBtn.textContent = privacyMaskEnabled ? '金額マスク：ON（ぼかし中）' : '金額マスク：OFF';
+            }
+        }
+
+        function togglePrivacyMask() {
+            privacyMaskEnabled = !privacyMaskEnabled;
+            try { localStorage.setItem(MASK_KEY, privacyMaskEnabled ? '1' : '0'); } catch (e) {}
+            applyPrivacyMask();
+            showToast(privacyMaskEnabled ? '🙈 金額をぼかしました' : '👁️ 金額表示を戻しました');
+        }
+
+        async function requestPersistentStorage() {
+            if (!navigator.storage || !navigator.storage.persist) {
+                showToast('✓ 端末ストレージで保存中です');
+                return;
+            }
+            try {
+                const granted = await navigator.storage.persist();
+                showToast(granted ? '✓ ストレージ永続化が有効です' : '✓ ブラウザ標準保護で保存中です');
+            } catch (e) {
+                showToast('✓ 端末ストレージで保存中です');
+            }
+        }
+
         function safeUrl(url) {
-            const trimmed = (url || '').trim();
+            const trimmed = String(url || '').trim();
             if (!trimmed) return '';
             if (/^https?:\/\//i.test(trimmed)) return trimmed;
+            if (/^(javascript|data|vbscript|file):/i.test(trimmed)) return '';
             return 'https://' + trimmed;
+        }
+
+        function sanitizeTextField(val, maxLen = 200) {
+            return String(val || '').replace(/[\u0000-\u001F\u007F]/g, '').trim().slice(0, maxLen);
+        }
+
+        function sanitizeAmountField(val) {
+            if (val === '' || val === null || val === undefined) return '';
+            const n = Number(val);
+            if (!Number.isFinite(n) || n < 0) return '';
+            return String(Math.min(Math.round(n), 999999999));
+        }
+
+        function sanitizeCycle(val) {
+            return ['monthly', 'bimonthly', 'quarterly', 'yearly'].includes(val) ? val : 'monthly';
+        }
+
+        function sanitizeDateStr(val) {
+            const s = String(val || '').trim();
+            return /^\d{4}-\d{2}-\d{2}$/.test(s) ? s : '';
+        }
+
+        function sanitizeDayStr(val) {
+            const n = Number(val);
+            if (!Number.isInteger(n) || n < 1 || n > 31) return '';
+            return String(n);
+        }
+
+        function sanitizeMonthStr(val) {
+            const n = Number(val);
+            if (!Number.isInteger(n) || n < 1 || n > 12) return '';
+            return String(n);
         }
 
         /* 支払日表記と直近カウントダウンを1箇所に統合してスッキリ表示 */
@@ -3498,7 +3616,9 @@
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url;
-            a.download = 'subscnote_backup.json';
+            const dt = new Date(now);
+            const ymd = `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
+            a.download = `subscnote_backup_${ymd}.json`;
             document.body.appendChild(a);
             a.click();
             document.body.removeChild(a);
@@ -3573,14 +3693,22 @@
                 try {
                     const data = JSON.parse(ev.target.result);
                     if (Array.isArray(data)) {
-                        contracts = data.map(normalizeItem);
-                    } else if (data && Array.isArray(data.contracts)) {
-                        contracts = data.contracts.map(normalizeItem);
+                        contracts = data.slice(0, 500).map(normalizeItem).filter(x => x.name);
+                    } else if (data && typeof data === 'object' && Array.isArray(data.contracts)) {
+                        contracts = data.contracts.slice(0, 500).map(normalizeItem).filter(x => x.name);
                         if (Array.isArray(data.methods) && data.methods.length) {
-                            methodConfigs = normalizeMethodConfigs(data.methods);
+                            const cleanedMethods = normalizeMethodConfigs(data.methods)
+                                .slice(0, 50)
+                                .map(m => ({ name: sanitizeTextField(m.name, 60), defaultDay: sanitizeDayStr(m.defaultDay) }))
+                                .filter(m => m.name);
+                            if (cleanedMethods.length) methodConfigs = cleanedMethods;
                         }
                         if (Array.isArray(data.categories) && data.categories.length) {
-                            customCategories = data.categories;
+                            const cleanedCats = data.categories
+                                .slice(0, 50)
+                                .map(c => sanitizeTextField(c, 60))
+                                .filter(Boolean);
+                            if (cleanedCats.length) customCategories = cleanedCats;
                         }
                         saveOptions();
                     } else {
@@ -3630,8 +3758,12 @@
             initPresetChips();
             loadAll();
             applyTheme();
+            applyPrivacyMask();
             applyUiPrefs();
             renderList();
+            if (navigator.storage && navigator.storage.persist) {
+                navigator.storage.persist().catch(() => {});
+            }
         });
     </script>
 </body>

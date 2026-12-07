@@ -21,20 +21,30 @@
     <div class="max-w-[480px] mx-auto min-h-screen bg-slate-50 shadow-sm relative flex flex-col pb-24">
 
         <!-- ヘッダー -->
-        <header class="bg-white/95 backdrop-blur-md sticky top-0 z-20 border-b border-slate-200 px-4 py-3 flex items-center justify-between">
-            <div class="flex items-center gap-2">
-                <div class="w-8 h-8 rounded-xl bg-slate-900 text-white flex items-center justify-center font-bold text-sm">
+        <header class="bg-white/95 backdrop-blur-md sticky top-0 z-20 border-b border-slate-200 px-4 py-3 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5 min-w-0">
+                <button type="button" onclick="switchTab('list')" class="w-8 h-8 rounded-xl bg-slate-900 text-white flex items-center justify-center font-bold text-sm flex-shrink-0">
                     契
-                </div>
-                <div>
+                </button>
+                <div class="min-w-0">
                     <h1 class="text-sm font-bold text-slate-900 leading-tight">契約リスト</h1>
-                    <p class="text-[11px] text-slate-400">契約中: <span id="contract-count" class="font-bold text-slate-600">0</span>件</p>
+                    <p class="text-[11px] text-slate-500 truncate mt-0.5">
+                        契約中: <span id="contract-count" class="font-bold text-slate-700">0</span>件 ・ 合計: <span id="total-amount" class="font-bold text-indigo-600">¥0</span>
+                    </p>
                 </div>
             </div>
 
-            <button type="button" onclick="openModal()" class="bg-indigo-600 hover:bg-indigo-700 active:scale-95 text-white text-xs font-bold px-3.5 py-2 rounded-full shadow-xs transition-all">
-                ＋ 追加
-            </button>
+            <div class="flex items-center gap-2 flex-shrink-0">
+                <button type="button" onclick="toggleSettingsTab()" id="btn-settings-toggle" title="バックアップ・設定" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition-colors">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                    </svg>
+                </button>
+                <button type="button" onclick="openModal()" class="bg-indigo-600 hover:bg-indigo-700 active:scale-95 text-white text-xs font-bold px-3.5 py-2 rounded-full shadow-xs transition-all">
+                    ＋ 追加
+                </button>
+            </div>
         </header>
 
         <!-- メインコンテンツ -->
@@ -55,8 +65,15 @@
 
             <!-- タブ2: バックアップ・管理ビュー -->
             <div id="view-settings" class="hidden space-y-4">
+                <div class="flex items-center justify-between">
+                    <h2 class="text-sm font-bold text-slate-800">バックアップ・設定</h2>
+                    <button type="button" onclick="switchTab('list')" class="text-xs font-bold text-indigo-600 py-1 px-2">
+                        ← 一覧に戻る
+                    </button>
+                </div>
+
                 <div class="bg-white rounded-2xl p-5 border border-slate-200 space-y-3">
-                    <h2 class="text-sm font-bold text-slate-800">データのバックアップ・復元</h2>
+                    <h3 class="text-sm font-bold text-slate-800">データのバックアップ・復元</h3>
                     <p class="text-xs text-slate-500 leading-relaxed">
                         登録した契約リストをJSONファイルとして保存したり、保存したファイルから復元したりできます。
                     </p>
@@ -72,7 +89,7 @@
                 </div>
 
                 <div class="bg-white rounded-2xl p-5 border border-slate-200 space-y-3">
-                    <h2 class="text-sm font-bold text-slate-800">データリセット</h2>
+                    <h3 class="text-sm font-bold text-slate-800">データリセット</h3>
                     <p class="text-xs text-slate-500">登録されている契約データをすべて削除して空にします。</p>
                     <button type="button" onclick="clearAllData()" class="w-full py-2.5 px-4 rounded-xl bg-rose-50 text-rose-600 font-bold text-xs">
                         すべて空にする
@@ -81,16 +98,6 @@
             </div>
 
         </main>
-
-        <!-- 下部ナビゲーション -->
-        <nav class="fixed bottom-0 left-0 right-0 max-w-[480px] mx-auto bg-white/95 backdrop-blur-md border-t border-slate-200 px-4 py-2 flex justify-around z-20">
-            <button type="button" onclick="switchTab('list')" id="nav-list" class="flex-1 py-1 text-center text-xs font-bold text-indigo-600">
-                契約一覧
-            </button>
-            <button type="button" onclick="switchTab('settings')" id="nav-settings" class="flex-1 py-1 text-center text-xs font-medium text-slate-400">
-                バックアップ・設定
-            </button>
-        </nav>
 
     </div>
 
@@ -180,6 +187,7 @@
         const STORAGE_KEY = 'simple_contracts_v1';
         let contracts = [];
         let groupMode = 'all';
+        let currentTab = 'list';
 
         const SAMPLE_DATA = [
             {
@@ -248,14 +256,19 @@
         }
 
         function switchTab(tab) {
+            currentTab = tab;
             document.getElementById('view-list').classList.toggle('hidden', tab !== 'list');
             document.getElementById('view-settings').classList.toggle('hidden', tab !== 'settings');
-            document.getElementById('nav-list').className = tab === 'list'
-                ? 'flex-1 py-1 text-center text-xs font-bold text-indigo-600'
-                : 'flex-1 py-1 text-center text-xs font-medium text-slate-400';
-            document.getElementById('nav-settings').className = tab === 'settings'
-                ? 'flex-1 py-1 text-center text-xs font-bold text-indigo-600'
-                : 'flex-1 py-1 text-center text-xs font-medium text-slate-400';
+            const btn = document.getElementById('btn-settings-toggle');
+            if (tab === 'settings') {
+                btn.className = 'w-8 h-8 rounded-full bg-indigo-100 text-indigo-600 flex items-center justify-center transition-colors';
+            } else {
+                btn.className = 'w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition-colors';
+            }
+        }
+
+        function toggleSettingsTab() {
+            switchTab(currentTab === 'settings' ? 'list' : 'settings');
         }
 
         function setGroupMode(mode) {
@@ -324,8 +337,18 @@
             `;
         }
 
+        function calcTotal(list) {
+            return list.reduce((sum, item) => {
+                const val = Number(item.amount);
+                return sum + (isNaN(val) ? 0 : val);
+            }, 0);
+        }
+
         function renderList() {
             document.getElementById('contract-count').textContent = contracts.length;
+            const total = calcTotal(contracts);
+            document.getElementById('total-amount').textContent = '¥' + total.toLocaleString('ja-JP');
+
             const container = document.getElementById('list-container');
 
             if (contracts.length === 0) {
@@ -348,17 +371,20 @@
                 groups[label].push(item);
             });
 
-            container.innerHTML = Object.entries(groups).map(([groupName, list]) => `
-                <div class="space-y-2 pt-1">
-                    <div class="flex items-center justify-between px-1">
-                        <h2 class="text-xs font-bold text-slate-600">${esc(groupName)}</h2>
-                        <span class="text-[11px] text-slate-400">${list.length}件</span>
+            container.innerHTML = Object.entries(groups).map(([groupName, list]) => {
+                const subTotal = calcTotal(list);
+                return `
+                    <div class="space-y-2 pt-1">
+                        <div class="flex items-center justify-between px-1">
+                            <h2 class="text-xs font-bold text-slate-600">${esc(groupName)}</h2>
+                            <span class="text-[11px] font-semibold text-slate-500">${list.length}件 ・ ¥${subTotal.toLocaleString('ja-JP')}</span>
+                        </div>
+                        <div class="space-y-2.5">
+                            ${list.map(renderCard).join('')}
+                        </div>
                     </div>
-                    <div class="space-y-2.5">
-                        ${list.map(renderCard).join('')}
-                    </div>
-                </div>
-            `).join('');
+                `;
+            }).join('');
         }
 
         function initDaySelect() {

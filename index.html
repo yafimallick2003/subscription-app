@@ -317,7 +317,7 @@
             display: none !important;
         }
 
-        /* ステータス切替タブ（3タブ：契約中 / 支払予定 / 解約済み） */
+        /* ステータス切替タブ */
         .status-tabs {
             display: flex;
             gap: 6px;
@@ -360,7 +360,7 @@
             color: #ffffff;
         }
 
-        /* 支払日カレンダー（タイムラインタブ） */
+        /* 支払日カレンダー */
         .cal-header-card {
             background: var(--surface);
             border: 1px solid var(--border);
@@ -564,10 +564,10 @@
             flex-shrink: 0;
         }
 
-        /* 検索 & フィルタ */
+        /* 検索 & コントロール行（スリム統合レイアウト） */
         .search-wrap {
             position: relative;
-            margin-bottom: 10px;
+            margin-bottom: 8px;
         }
 
         .search-input {
@@ -613,7 +613,6 @@
             justify-content: center;
         }
 
-        /* コントロール行 */
         .controls-wrap {
             display: flex;
             flex-direction: column;
@@ -652,7 +651,14 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 8px;
+            gap: 6px;
+        }
+
+        .filter-group-left {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            min-width: 0;
         }
 
         .filter-pill-btn {
@@ -661,9 +667,10 @@
             color: var(--text-sub);
             font-size: 11px;
             font-weight: 700;
-            padding: 6px 10px;
+            padding: 6px 9px;
             border-radius: 10px;
             cursor: pointer;
+            white-space: nowrap;
         }
 
         .filter-pill-btn.active {
@@ -672,15 +679,34 @@
             border-color: transparent;
         }
 
+        .density-btn {
+            border: 1px solid var(--border);
+            background: var(--surface);
+            color: var(--text-sub);
+            font-size: 11px;
+            font-weight: 700;
+            padding: 6px 9px;
+            border-radius: 10px;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .density-btn.active {
+            background: var(--accent-soft);
+            color: var(--accent);
+            border-color: transparent;
+        }
+
         .sort-select {
             border: 1px solid var(--border);
             background: var(--surface);
             color: var(--text);
-            font-size: 12px;
-            font-weight: 600;
-            padding: 6px 10px;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 6px 8px;
             border-radius: 10px;
             outline: none;
+            max-width: 145px;
         }
 
         /* 解約済み節約バナー */
@@ -708,11 +734,15 @@
             margin-top: 2px;
         }
 
-        /* リスト・カード */
+        /* リスト・カード（標準表示 & コンパクト1行表示） */
         .list-area {
             display: flex;
             flex-direction: column;
             gap: 10px;
+        }
+
+        .list-area.compact-mode {
+            gap: 6px;
         }
 
         .group-block {
@@ -720,6 +750,10 @@
             flex-direction: column;
             gap: 8px;
             margin-bottom: 6px;
+        }
+
+        .list-area.compact-mode .group-block {
+            gap: 6px;
         }
 
         .group-header {
@@ -766,11 +800,32 @@
             opacity: 0.78;
         }
 
+        /* コンパクト表示時のカード */
+        .list-area.compact-mode .card {
+            padding: 10px 12px;
+            border-radius: 12px;
+        }
+
+        .list-area.compact-mode .card-footer,
+        .list-area.compact-mode .card-memo,
+        .list-area.compact-mode .card-cat-pill {
+            display: none;
+        }
+
+        .list-area.compact-mode .card-meta {
+            margin-top: 2px;
+            font-size: 11px;
+        }
+
         .card-top {
             display: flex;
             justify-content: space-between;
             align-items: flex-start;
             gap: 8px;
+        }
+
+        .list-area.compact-mode .card-top {
+            align-items: center;
         }
 
         .card-left {
@@ -808,11 +863,6 @@
             color: var(--accent);
         }
 
-        .pill-due {
-            background: var(--due-bg);
-            color: var(--due);
-        }
-
         .pill-warn {
             background: var(--warn-bg);
             color: var(--warn);
@@ -828,10 +878,20 @@
             color: var(--text-muted);
         }
 
+        .pill-due {
+            background: var(--due-bg);
+            color: var(--due);
+        }
+
         .card-meta {
             font-size: 12px;
             color: var(--text-sub);
             margin: 5px 0 0;
+        }
+
+        .due-inline {
+            color: var(--due);
+            font-weight: 800;
         }
 
         .card-right-wrap {
@@ -839,6 +899,10 @@
             align-items: flex-start;
             gap: 6px;
             flex-shrink: 0;
+        }
+
+        .list-area.compact-mode .card-right-wrap {
+            align-items: center;
         }
 
         .card-right {
@@ -1039,7 +1103,6 @@
             color: var(--warn);
         }
 
-        /* 支払い方法ルール設定リスト */
         .method-rule-list {
             display: flex;
             flex-direction: column;
@@ -1331,7 +1394,7 @@
             color: var(--accent);
         }
 
-        /* 金額入力行（電卓優先＋キーボード切替対応） */
+        /* 金額入力行 */
         .amount-input-group {
             display: flex;
             gap: 5px;
@@ -1630,7 +1693,7 @@
                     </button>
                 </div>
 
-                <!-- 支払日カレンダービュー（別タブ） -->
+                <!-- 支払日カレンダービュー -->
                 <div id="calendar-section" class="hidden">
                     <div class="cal-header-card">
                         <div class="cal-nav-row">
@@ -1677,7 +1740,7 @@
                         <button type="button" id="search-clear" class="search-clear hidden" onclick="clearSearch()">✕</button>
                     </div>
 
-                    <!-- グループ切替 & フィルタ・ソート -->
+                    <!-- グループ切替 & フィルタ・密度・ソート -->
                     <div class="controls-wrap">
                         <div class="segment">
                             <button type="button" id="mode-all" class="segment-btn active" onclick="setGroupMode('all')">すべて</button>
@@ -1686,12 +1749,15 @@
                         </div>
 
                         <div class="sort-row">
-                            <button type="button" id="btn-filter-ending" class="filter-pill-btn" onclick="toggleEndingFilter()">⏳ 解約予定ありのみ</button>
+                            <div class="filter-group-left">
+                                <button type="button" id="btn-filter-ending" class="filter-pill-btn" onclick="toggleEndingFilter()">⏳ 解約予定</button>
+                                <button type="button" id="btn-compact" class="density-btn" onclick="toggleCompactMode()">☰ 詰める</button>
+                            </div>
                             <select id="sort-select" class="sort-select" onchange="setSortMode(this.value)">
                                 <option value="default">登録順</option>
-                                <option value="amount_desc">金額が高い順（月換算）</option>
+                                <option value="amount_desc">金額が高い順</option>
                                 <option value="day_asc">支払日が近い順</option>
-                                <option value="end_asc">解約予定日が近い順</option>
+                                <option value="end_asc">解約予定が近い順</option>
                             </select>
                         </div>
                     </div>
@@ -1718,7 +1784,7 @@
                     </div>
                 </div>
 
-                <!-- 支払い方法カスタマイズ（標準引き落とし日設定付き） -->
+                <!-- 支払い方法カスタマイズ -->
                 <div class="panel">
                     <h3>支払い方法と引き落とし日の編集</h3>
                     <p>よく使うカードや口座を登録できます。標準の引き落とし日を設定しておくと、契約登録時に自動入力されます。</p>
@@ -1741,12 +1807,12 @@
                     </div>
                 </div>
 
-                <!-- バックアップ・書き出し（JSON & CSV） -->
+                <!-- バックアップ・書き出し -->
                 <div class="panel">
                     <h3>データのバックアップ・書き出し</h3>
-                    <p>データは端末内に保存されます。定期的なJSON保存や、Excel等で開けるCSV出力が可能です。</p>
+                    <p>データは端末内に保存されます。変更後にJSONバックアップを保存しておくと安心です。</p>
                     <div id="backup-status-box" class="backup-status-box">
-                        <span style="font-weight:700;">前回のバックアップ</span>
+                        <span style="font-weight:700;">バックアップ状態</span>
                         <span id="last-backup-label" class="num" style="font-weight:800;">未保存</span>
                     </div>
                     <div class="btn-stack">
@@ -1780,7 +1846,7 @@
                     <button type="button" class="btn btn-danger-soft" onclick="clearAllData()">契約データをすべて空にする</button>
                 </div>
 
-                <div class="app-version-note">SubscNote v1.5 • オフライン対応PWA</div>
+                <div class="app-version-note">SubscNote v1.6 • オフライン対応PWA</div>
             </div>
         </main>
 
@@ -1816,7 +1882,7 @@
 
                 <div class="form-row-2">
                     <div>
-                        <label class="field-label" for="field-amount">金額（円）</label>
+                        <label class="field-label" for="field-amount">金額（円・変動は空欄）</label>
                         <div class="amount-input-group">
                             <input type="number" id="field-amount" class="input num" min="0" inputmode="numeric" placeholder="電卓で入力" readonly onclick="openCalc()" oninput="syncCalcFromField(); updateAmountPreview();">
                             <button type="button" class="calc-trigger-btn" onclick="toggleCalc()" title="電卓を開く" aria-label="電卓を開く">🧮</button>
@@ -1968,6 +2034,8 @@
         const CATEGORIES_KEY = 'subscnote_categories_v1';
         const THEME_KEY = 'subscnote_theme_v1';
         const BACKUP_TS_KEY = 'subscnote_last_backup_v1';
+        const DIRTY_KEY = 'subscnote_backup_dirty_v1';
+        const PREFS_KEY = 'subscnote_ui_prefs_v1';
 
         const PALETTE = [
             '#3b5bdb',
@@ -2151,12 +2219,13 @@
         ];
 
         let contracts = [];
-        let methodConfigs = []; // [{ name: string, defaultDay: string }]
+        let methodConfigs = [];
         let customCategories = [];
         let currentView = 'list';
-        let statusFilter = 'active'; // 'active' | 'calendar' | 'archived'
+        let statusFilter = 'active';
         let groupMode = 'all';
         let sortMode = 'default';
+        let compactMode = false;
         let searchQuery = '';
         let onlyEndingSoon = false;
         let summaryMode = 'monthly';
@@ -2164,6 +2233,7 @@
         let selectedLegendKey = '';
         let themePref = 'auto';
         let lastBackupTs = null;
+        let hasUnsavedBackupChanges = false;
         let calYear = new Date().getFullYear();
         let calMonth = new Date().getMonth() + 1;
         let toastTimer = null;
@@ -2183,6 +2253,16 @@
             toastTimer = setTimeout(() => {
                 el.classList.remove('show');
             }, 1800);
+        }
+
+        function saveUiPrefs() {
+            try {
+                localStorage.setItem(PREFS_KEY, JSON.stringify({
+                    sortMode,
+                    groupMode,
+                    compactMode
+                }));
+            } catch (e) {}
         }
 
         function getCategoryColor(cat) {
@@ -2270,7 +2350,7 @@
                     contracts = Array.isArray(parsed) ? parsed.map(normalizeItem) : SAMPLE_DATA.map(normalizeItem);
                 } else {
                     contracts = SAMPLE_DATA.map(normalizeItem);
-                    saveContracts();
+                    saveContracts(false);
                 }
             } catch (e) {
                 contracts = SAMPLE_DATA.map(normalizeItem);
@@ -2298,12 +2378,26 @@
             try {
                 const ts = localStorage.getItem(BACKUP_TS_KEY);
                 if (ts) lastBackupTs = Number(ts);
+                hasUnsavedBackupChanges = localStorage.getItem(DIRTY_KEY) === '1';
+            } catch (e) {}
+
+            try {
+                const prefs = JSON.parse(localStorage.getItem(PREFS_KEY));
+                if (prefs) {
+                    if (['default', 'amount_desc', 'day_asc', 'end_asc'].includes(prefs.sortMode)) sortMode = prefs.sortMode;
+                    if (['all', 'method', 'category'].includes(prefs.groupMode)) groupMode = prefs.groupMode;
+                    compactMode = Boolean(prefs.compactMode);
+                }
             } catch (e) {}
         }
 
-        function saveContracts() {
+        function saveContracts(markDirty = true) {
             try {
                 localStorage.setItem(STORAGE_KEY, JSON.stringify(contracts));
+                if (markDirty) {
+                    hasUnsavedBackupChanges = true;
+                    localStorage.setItem(DIRTY_KEY, '1');
+                }
             } catch (e) {
                 alert('データの保存に失敗しました');
             }
@@ -2329,19 +2423,15 @@
                 return;
             }
 
-            const diffDays = Math.floor((Date.now() - lastBackupTs) / (1000 * 60 * 60 * 24));
             const d = new Date(lastBackupTs);
             const dateStr = `${d.getFullYear()}/${d.getMonth() + 1}/${d.getDate()}`;
-            if (diffDays === 0) {
-                label.textContent = `今日（${dateStr}）`;
-                box.classList.remove('backup-status-warn');
-                dot.classList.add('hidden');
-            } else if (diffDays >= 30) {
-                label.textContent = `${diffDays}日前（${dateStr}）`;
+
+            if (hasUnsavedBackupChanges) {
+                label.textContent = `変更あり（前回: ${dateStr}）`;
                 box.classList.add('backup-status-warn');
                 dot.classList.remove('hidden');
             } else {
-                label.textContent = `${diffDays}日前（${dateStr}）`;
+                label.textContent = `最新を保存済み（${dateStr}）`;
                 box.classList.remove('backup-status-warn');
                 dot.classList.add('hidden');
             }
@@ -2534,7 +2624,7 @@
                 const rowsHtml = list.map(item => {
                     const catColor = getCategoryColor(item.category);
                     const hasAmt = item.amount !== '' && item.amount !== null && !isNaN(Number(item.amount));
-                    const amtStr = hasAmt ? '¥' + Number(item.amount).toLocaleString('ja-JP') : '変動';
+                    const amtStr = hasAmt ? '¥' + Number(item.amount).toLocaleString('ja-JP') : '変動（タップで入力）';
                     const cycleTag = item.cycle !== 'monthly' ? `<span class="pill pill-cycle">${cycleLabel(item.cycle)}</span>` : '';
                     return `
                         <div class="cal-item-row ${isPassed ? 'passed' : ''}" style="--cat-color:${catColor};" onclick="openModal('${esc(item.id)}')">
@@ -2588,16 +2678,31 @@
             renderList();
         }
 
+        function toggleCompactMode() {
+            compactMode = !compactMode;
+            saveUiPrefs();
+            applyUiPrefs();
+        }
+
+        function applyUiPrefs() {
+            ['all', 'method', 'category'].forEach(m => {
+                document.getElementById('mode-' + m).classList.toggle('active', m === groupMode);
+            });
+            document.getElementById('sort-select').value = sortMode;
+            document.getElementById('btn-compact').classList.toggle('active', compactMode);
+            document.getElementById('list-container').classList.toggle('compact-mode', compactMode);
+        }
+
         function setGroupMode(mode) {
             groupMode = mode;
-            ['all', 'method', 'category'].forEach(m => {
-                document.getElementById('mode-' + m).classList.toggle('active', m === mode);
-            });
+            saveUiPrefs();
+            applyUiPrefs();
             renderList();
         }
 
         function setSortMode(mode) {
             sortMode = mode;
+            saveUiPrefs();
             renderList();
         }
 
@@ -2608,14 +2713,14 @@
             return d >= today ? (d - today) : (31 - today + d);
         }
 
-        function getDueBadge(item) {
+        function getDueInlineText(item) {
             if (!item.day || item.status === 'archived') return '';
             const currentMonth = new Date().getMonth() + 1;
             if (!isChargedInMonth(item, currentMonth)) return '';
             const diff = getDaysUntilPayment(item.day);
-            if (diff === 0) return `<span class="pill pill-due">⚡ 本日引き落とし</span>`;
-            if (diff === 1) return `<span class="pill pill-due">⚡ 明日引き落とし</span>`;
-            if (diff <= 3) return `<span class="pill pill-due">⚡ あと${diff}日で引落</span>`;
+            if (diff === 0) return ` <span class="due-inline">（本日引落）</span>`;
+            if (diff === 1) return ` <span class="due-inline">（明日引落）</span>`;
+            if (diff <= 3) return ` <span class="due-inline">（あと${diff}日）</span>`;
             return '';
         }
 
@@ -2658,9 +2763,10 @@
             return 'https://' + trimmed;
         }
 
+        /* 支払日表記と直近カウントダウンを1箇所に統合してスッキリ表示 */
         function getScheduleSummary(item) {
             const anchor = getAnchorMonth(item);
-            const parts = [item.method];
+            const parts = [esc(item.method)];
 
             if (item.cycle === 'yearly' && anchor) {
                 parts.push(item.day ? `毎年${anchor}月${esc(item.day)}日` : `毎年${anchor}月更新`);
@@ -2670,7 +2776,7 @@
             } else {
                 parts.push(item.day ? `毎月${esc(item.day)}日` : '日付なし');
             }
-            return parts.join(' ・ ');
+            return parts.join(' ・ ') + getDueInlineText(item);
         }
 
         function renderBreakdown(activeList) {
@@ -2730,7 +2836,6 @@
             const monthlyVal = Math.round(getMonthlyAmount(item));
             const isNonMonthly = item.cycle && item.cycle !== 'monthly';
 
-            const dueBadge = getDueBadge(item);
             const endBadge = getEndBadge(item.endDate, item.status);
             const cyclePill = isNonMonthly ? `<span class="pill pill-cycle">${cycleLabel(item.cycle)}</span>` : '';
             const linkHref = safeUrl(item.url);
@@ -2758,9 +2863,8 @@
                         <div class="card-left">
                             <div class="card-title-row">
                                 <h3 class="card-name">${esc(item.name)}</h3>
-                                <span class="pill">${esc(item.category)}</span>
+                                <span class="pill card-cat-pill">${esc(item.category)}</span>
                                 ${cyclePill}
-                                ${dueBadge}
                                 ${endBadge}
                             </div>
                             <p class="card-meta">${getScheduleSummary(item)}</p>
@@ -2893,7 +2997,7 @@
             handleCycleChange();
         }
 
-        /* 金額入力モード制御（タップ時はiOSキーボードを抑止し内蔵電卓のみ表示、⌨️で直接入力） */
+        /* 金額入力モード制御 */
         function setAmountReadonlyMode(isReadonly) {
             const field = document.getElementById('field-amount');
             if (!field) return;
@@ -3181,7 +3285,7 @@
             } else {
                 contracts.push(entry);
             }
-            saveContracts();
+            saveContracts(true);
             closeModal();
             renderList();
             showToast(id ? '✓ 更新しました' : '✓ 追加しました');
@@ -3198,7 +3302,7 @@
                 status: 'active'
             };
             contracts.push(copy);
-            saveContracts();
+            saveContracts(true);
             closeModal();
             renderList();
             showToast('✓ 複製しました');
@@ -3210,7 +3314,7 @@
             if (idx === -1) return;
             const toArchived = contracts[idx].status !== 'archived';
             contracts[idx].status = toArchived ? 'archived' : 'active';
-            saveContracts();
+            saveContracts(true);
             closeModal();
             renderList();
             showToast(toArchived ? '✓ 解約済みに移動しました' : '✓ 契約中に戻しました');
@@ -3221,7 +3325,7 @@
             if (!id) return;
             if (!confirm('この契約データを完全に削除しますか？')) return;
             contracts = contracts.filter(c => c.id !== id);
-            saveContracts();
+            saveContracts(true);
             closeModal();
             renderList();
             showToast('✓ 削除しました');
@@ -3264,7 +3368,7 @@
                 name: item.name + '（コピー）',
                 status: 'active'
             });
-            saveContracts();
+            saveContracts(true);
             closeQuickMenu();
             renderList();
             showToast('✓ 複製しました');
@@ -3275,7 +3379,7 @@
             if (idx === -1) return;
             const toArchived = contracts[idx].status !== 'archived';
             contracts[idx].status = toArchived ? 'archived' : 'active';
-            saveContracts();
+            saveContracts(true);
             closeQuickMenu();
             renderList();
             showToast(toArchived ? '✓ 解約済みに移動しました' : '✓ 契約中に戻しました');
@@ -3284,7 +3388,7 @@
         function quickDelete(id) {
             if (!confirm('この契約データを完全に削除しますか？')) return;
             contracts = contracts.filter(c => c.id !== id);
-            saveContracts();
+            saveContracts(true);
             closeQuickMenu();
             renderList();
             showToast('✓ 削除しました');
@@ -3401,7 +3505,11 @@
             URL.revokeObjectURL(url);
 
             lastBackupTs = now;
-            try { localStorage.setItem(BACKUP_TS_KEY, String(now)); } catch (e) {}
+            hasUnsavedBackupChanges = false;
+            try {
+                localStorage.setItem(BACKUP_TS_KEY, String(now));
+                localStorage.setItem(DIRTY_KEY, '0');
+            } catch (e) {}
             updateBackupStatusUI();
             showToast('✓ バックアップを保存しました');
         }
@@ -3478,7 +3586,9 @@
                     } else {
                         throw new Error('Invalid format');
                     }
-                    saveContracts();
+                    saveContracts(false);
+                    hasUnsavedBackupChanges = false;
+                    try { localStorage.setItem(DIRTY_KEY, '0'); } catch (err) {}
                     renderList();
                     switchView('list');
                     showToast('✓ データを復元しました');
@@ -3493,7 +3603,7 @@
         function clearAllData() {
             if (confirm('すべての契約データを削除して空にしますか？')) {
                 contracts = [];
-                saveContracts();
+                saveContracts(true);
                 renderList();
                 switchView('list');
                 showToast('✓ データを空にしました');
@@ -3520,6 +3630,7 @@
             initPresetChips();
             loadAll();
             applyTheme();
+            applyUiPrefs();
             renderList();
         });
     </script>

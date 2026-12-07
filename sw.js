@@ -1,4 +1,4 @@
-const CACHE_NAME = 'subscnote-v5';
+const CACHE_NAME = 'subscnote-v6';
 const ASSETS = [
   './',
   './index.html',
